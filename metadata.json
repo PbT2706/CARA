@@ -1,0 +1,6 @@
+{
+  "name": "Cara Tours & Travels",
+  "description": "Crafting Extraordinary Journeys. Bespoke Indian & international holidays thoughtfully planned for global travelers and NRI families from Bhuj, Kutch since 2016.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
