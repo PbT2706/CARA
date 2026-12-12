@@ -58,12 +58,12 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     key: 'cookie-policy',
     title: 'Cookie Policy',
     lastUpdated: 'November 2026',
-    summary: 'Information on essential browser storage and cookies used to remember your currency display and enhance website speed.',
+    summary: 'Information on essential browser storage and cookies used to support smooth browsing and interactive map rendering.',
     sections: [
       {
         heading: '1. What Cookies We Use',
         body: [
-          'Essential Preference Storage: Remembers your chosen display currency (GBP, USD, AUD, CAD, EUR, or INR) and selected package filters during your browsing session.',
+          'Essential Session Storage: Helps preserve your browsing state and selected destination filters smoothly during your visit.',
           'Interactive Map Services: Google Maps components may set standard functional cookies required to render interactive tiles and location pins smoothly.',
         ],
       },
@@ -79,7 +79,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     key: 'terms-and-conditions',
     title: 'Terms & Conditions',
     lastUpdated: 'November 2026',
-    summary: 'General terms governing use of the Cara Tours & Travels website, sample itineraries, currency estimates, and travel advisory services.',
+    summary: 'General terms governing use of the Cara Tours & Travels website, sample itineraries, custom quotations, and travel advisory services.',
     sections: [
       {
         heading: '1. About Cara Tours & Travels',
@@ -88,9 +88,9 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         ],
       },
       {
-        heading: '2. Multi-Currency Indicative Pricing',
+        heading: '2. Bespoke Written Quotations',
         body: [
-          'Prices displayed in GBP (£), USD ($), AUD (A$), CAD (C$), and EUR (€) are indicative conversions calculated from base INR package rates for the convenience of international travelers. Final confirmed quotes are locked in writing on your formal Booking Confirmation.',
+          'Every journey is custom-quoted based on your preferred travel dates, hotel category, vehicle class, and group size. Final confirmed pricing is always shared transparently in writing on your formal Booking Confirmation.',
         ],
       },
       {

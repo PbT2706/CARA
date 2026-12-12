@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { CurrencyCode } from './data/currencies';
 import { HolidayPackage, PackageRegion } from './data/destinations';
 import { LegalDocKey } from './data/legal';
 import { VideoReelItem } from './data/socialProof';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { RannUtsavSpotlight } from './components/RannUtsavSpotlight';
+import { SpecialExperiencesSection } from './components/SpecialExperiencesSection';
 import { PackagesSection } from './components/PackagesSection';
+import { CarRentalSection } from './components/CarRentalSection';
 import { ServicesSection } from './components/ServicesSection';
 import { AboutSection } from './components/AboutSection';
 import { SocialProofSection } from './components/SocialProofSection';
@@ -19,18 +19,6 @@ import { LegalModal } from './components/LegalModal';
 import { AiAssistantWidget } from './components/AiAssistantWidget';
 
 export default function App() {
-  const [currency, setCurrency] = useState<CurrencyCode>(() => {
-    try {
-      const saved = window.localStorage.getItem('cara_currency') as CurrencyCode | null;
-      if (saved && ['GBP', 'USD', 'AUD', 'CAD', 'EUR', 'INR'].includes(saved)) {
-        return saved;
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
-    return 'GBP';
-  });
-
   const [activeRegion, setActiveRegion] = useState<PackageRegion>('domestic');
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [enquiryPrefill, setEnquiryPrefill] = useState<string>('');
@@ -39,15 +27,6 @@ export default function App() {
   const [activeVideoReel, setActiveVideoReel] = useState<VideoReelItem | null>(null);
   const [activeLegalKey, setActiveLegalKey] = useState<LegalDocKey | null>(null);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
-
-  // Persist display currency selection
-  useEffect(() => {
-    try {
-      window.localStorage.setItem('cara_currency', currency);
-    } catch {
-      // Ignore storage restrictions
-    }
-  }, [currency]);
 
   // Listen for Google Maps Platform Demo Key quota warning event
   useEffect(() => {
@@ -95,8 +74,6 @@ export default function App() {
       )}
 
       <Header
-        currency={currency}
-        onCurrencyChange={setCurrency}
         onOpenEnquiry={handleOpenEnquiry}
         onNavigateRegion={handleNavigateRegion}
       />
@@ -104,19 +81,16 @@ export default function App() {
       <main>
         <HeroSection onOpenEnquiry={handleOpenEnquiry} />
 
-        <RannUtsavSpotlight
-          currency={currency}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenItinerary={handleOpenItinerary}
-        />
+        <SpecialExperiencesSection onOpenEnquiry={handleOpenEnquiry} />
 
         <PackagesSection
-          currency={currency}
           activeRegion={activeRegion}
           onRegionChange={setActiveRegion}
           onOpenItinerary={handleOpenItinerary}
           onOpenEnquiry={handleOpenEnquiry}
         />
+
+        <CarRentalSection onOpenEnquiry={handleOpenEnquiry} />
 
         <ServicesSection onOpenEnquiry={handleOpenEnquiry} />
 
@@ -139,7 +113,6 @@ export default function App() {
       {/* Interactive Modals */}
       <ItineraryModal
         pkg={selectedPackage}
-        currency={currency}
         autoPrint={autoPrintItinerary}
         onClose={() => {
           setSelectedPackage(null);
@@ -167,7 +140,7 @@ export default function App() {
       />
 
       {/* Floating AI Travel Concierge & WhatsApp Quick-Chat */}
-      <AiAssistantWidget currency={currency} onOpenEnquiry={handleOpenEnquiry} />
+      <AiAssistantWidget onOpenEnquiry={handleOpenEnquiry} />
     </div>
   );
 }

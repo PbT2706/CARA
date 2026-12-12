@@ -33,12 +33,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       {
         id: 'domestic-packages',
         title: 'Domestic Holiday Packages',
-        description: 'End-to-end curation across 21 iconic regions of India, from Kutch and Rajasthan to Ladakh and Kerala.',
+        description: 'End-to-end curation across iconic regions of India, from Himachal and Kutch to Rajasthan, Kerala, and the North East.',
       },
       {
         id: 'international-packages',
         title: 'International Holiday Packages',
-        description: 'Seamless overseas getaways across 16 global destinations with vegetarian, Jain, and family dining care.',
+        description: 'Seamless overseas getaways across global destinations with vegetarian, Jain, and family dining care.',
       },
       {
         id: 'family-holidays',

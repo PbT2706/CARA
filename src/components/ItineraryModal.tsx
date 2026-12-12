@@ -1,18 +1,16 @@
 import { useEffect } from 'react';
 import { X, Printer, Download, Check, ArrowRight, MessageCircle } from 'lucide-react';
-import { HolidayPackage } from '../data/destinations';
-import { CurrencyCode, formatPriceFromInr } from '../data/currencies';
+import { HolidayPackage, REGION_META_MAP } from '../data/destinations';
 import { buildWhatsAppUrl, OFFICE_EMAIL, OFFICE_PHONE_DISPLAY } from '../utils/whatsapp';
 
 interface ItineraryModalProps {
   pkg: HolidayPackage | null;
-  currency: CurrencyCode;
   autoPrint?: boolean;
   onClose: () => void;
   onEnquire: (destinationName: string) => void;
 }
 
-function buildPrintableHtmlDocument(pkg: HolidayPackage, formattedPrice: string, currency: CurrencyCode): string {
+function buildPrintableHtmlDocument(pkg: HolidayPackage): string {
   const daysHtml = pkg.itinerary
     .map(
       (d) => `
@@ -52,8 +50,8 @@ function buildPrintableHtmlDocument(pkg: HolidayPackage, formattedPrice: string,
     <p style="font-size:14px;color:#334155;margin:0 0 20px;">${pkg.tagline}</p>
 
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#FAF7F2;border:1px solid #E6DDD0;padding:14px;margin-bottom:24px;">
-      <div><div style="font-size:11px;color:#64748B;">Duration</div><div style="font-size:14px;font-weight:600;">${pkg.durationDays} Days / ${pkg.durationNights} Nights</div></div>
-      <div><div style="font-size:11px;color:#64748B;">Indicative Quote (${currency})</div><div style="font-size:14px;font-weight:700;color:#B85D3B;">From ${formattedPrice} / person</div></div>
+      <div><div style="font-size:11px;color:#64748B;">Suggested Duration</div><div style="font-size:14px;font-weight:600;">${pkg.durationLabel ?? `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}</div></div>
+      <div><div style="font-size:11px;color:#64748B;">Journey Style</div><div style="font-size:14px;font-weight:700;color:#B85D3B;">100% Customised Private Tour</div></div>
       <div><div style="font-size:11px;color:#64748B;">Best Season</div><div style="font-size:14px;font-weight:600;">${pkg.bestSeason}</div></div>
     </div>
 
@@ -77,7 +75,6 @@ function buildPrintableHtmlDocument(pkg: HolidayPackage, formattedPrice: string,
 
 export function ItineraryModal({
   pkg,
-  currency,
   autoPrint = false,
   onClose,
   onEnquire,
@@ -102,10 +99,8 @@ export function ItineraryModal({
 
   if (!pkg) return null;
 
-  const formattedPrice = formatPriceFromInr(pkg.basePriceInr, currency);
-
   const handleDownloadBrochure = () => {
-    const html = buildPrintableHtmlDocument(pkg, formattedPrice, currency);
+    const html = buildPrintableHtmlDocument(pkg);
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -139,7 +134,7 @@ export function ItineraryModal({
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-xs font-medium text-[#B85D3B]">
-                Sample Customisable Dossier · {pkg.region === 'domestic' ? 'India' : 'International'}
+                Sample Customisable Dossier · {REGION_META_MAP[pkg.region].tabLabel}
               </p>
               <p className="hidden text-xs text-[#64748B] sm:block">
                 Print to PDF or save an offline copy to share with family
@@ -229,16 +224,13 @@ export function ItineraryModal({
             <div>
               <p className="text-[11px] font-medium text-[#64748B]">Suggested Duration</p>
               <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#122334]">
-                {pkg.durationDays} Days / {pkg.durationNights} Nights
+                {pkg.durationLabel ?? `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-medium text-[#64748B]">
-                Indicative Starting Price ({currency})
-              </p>
-              <p className="mt-0.5 text-base font-bold tabular-nums text-[#B85D3B]">
-                From {formattedPrice}{' '}
-                <span className="text-xs font-normal text-[#64748B]">/ person</span>
+              <p className="text-[11px] font-medium text-[#64748B]">Journey Style</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#B85D3B]">
+                100% Customised · On Request
               </p>
             </div>
             <div>
@@ -312,7 +304,7 @@ export function ItineraryModal({
         <div className="no-print pb-safe flex flex-col-reverse gap-2.5 border-t border-[#E6DDD0] bg-[#FAF7F2] px-4 pt-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
           <a
             href={buildWhatsAppUrl(
-              `Hello Cara Tours & Travels, I viewed the ${pkg.name} (${pkg.durationDays} Days) itinerary on your website and would like to customise it for my group.`
+              `Hello Cara Tours & Travels, I viewed the ${pkg.name} (${pkg.durationLabel ?? `${pkg.durationDays} Days`}) itinerary on your website and would like to customise it for my group.`
             )}
             target="_blank"
             rel="noopener noreferrer"

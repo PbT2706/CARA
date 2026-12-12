@@ -237,7 +237,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
                 href="#destinations"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#FAF7F2]/45 bg-[#0C1824]/40 px-6 py-3 text-sm font-semibold text-[#FAF7F2] backdrop-blur-sm transition-colors duration-200 hover:border-[#D8B465] hover:bg-[#0C1824]/65 whitespace-nowrap sm:w-auto sm:rounded"
               >
-                Explore 37 Destinations
+                Explore Destinations
               </a>
             </div>
           </div>

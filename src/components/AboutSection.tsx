@@ -16,17 +16,17 @@ const TIMELINE = [
     year: '2018',
     title: 'Pan-India & Rann Utsav Specialists',
     detail:
-      'Expanded vetted hotel, heritage palace, and private vehicle partnerships across all 21 Indian regions while becoming trusted Bhuj insiders for Rann Utsav.',
+      'Expanded vetted hotel, heritage palace, and private vehicle partnerships across India while becoming trusted Bhuj insiders for Rann Utsav.',
   },
   {
     year: '2021',
     title: 'Dedicated NRI & Overseas Family Desk',
     detail:
-      'Grew organically through family referrals across the UK, USA, Australia, Canada, Italy, and East Africa—introducing Force Urbania fleets and multi-currency clarity.',
+      'Grew organically through family referrals across the UK, USA, Australia, Canada, Italy, and East Africa—introducing Force Urbania fleets and seamless global planning.',
   },
   {
     year: 'Today',
-    title: '37 Curated Domestic & Global Destinations',
+    title: 'Curated Domestic & Global Destinations',
     detail:
       'Crafting bespoke Indian homecomings and international luxury holidays backed by 24/7 WhatsApp concierge care across every time zone.',
   },
@@ -113,9 +113,9 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
                 </div>
                 <div>
                   <p className="font-editorial text-2xl font-semibold tabular-nums text-[#D8B465]">
-                    37
+                    100%
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#FAF7F2]/75">Curated Regions</p>
+                  <p className="mt-0.5 text-[11px] text-[#FAF7F2]/75">Customised Trips</p>
                 </div>
                 <div>
                   <p className="font-editorial text-2xl font-semibold tabular-nums text-[#D8B465]">

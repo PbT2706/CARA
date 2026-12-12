@@ -34,9 +34,13 @@ Your primary clientele are NRIs (Non-Resident Indians) and international travele
 
 Key facts about Cara Tours & Travels:
 - Founded in 2016 in Bhuj, Kutch, Gujarat.
-- Home-turf specialists for Rann Utsav (Tent City Booking, White Rann sunset/full-moon visits, Bhuj heritage, Mandvi beach, artisan villages like Bhujodi & Nirona, Dholavira).
-- 21 Domestic India destinations: Gujarat & Kutch, Rajasthan, Kerala, Himachal Pradesh, Uttarakhand, Ladakh, Goa, Maharashtra, Karnataka, Tamil Nadu, Andhra Pradesh, Madhya Pradesh, Uttar Pradesh, Sikkim & Darjeeling, Assam & Meghalaya, Arunachal Pradesh, Northeast India, Lakshadweep, Andaman & Nicobar Islands, Chardham Yatra, 12 Jyotirlinga Tour.
-- 16 International destinations: Thailand, Dubai & UAE, Singapore, Malaysia, Bali – Indonesia, Vietnam, Cambodia, Nepal, Bhutan, Sri Lanka, Maldives, Mauritius, Turkey, Australia, New Zealand, Africa.
+- Special Holiday Experiences: Rann Utsav – Kutch (2–5 Nights, Dhordo Tent City, White Desert, cultural performances & Gujarati hospitality), Cordelia Cruises (3–7 Nights), Char Dham Yatra (10–12+ Nights), and 12 Jyotirlinga Tour (customised duration).
+- Car Rental & Luxury Vehicles: Car Rental / Car Hire (Sedan, Premium SUVs, Innova / Innova Crysta, local/outstation & airport transfers), Luxury Tempo Travellers (Maharaja 1x1 seating & group travel), Luxury Vans (Force Urbania), and Self-Drive Car Rental (Sedan, SUV, Bhuj City Rental).
+- Domestic India destinations: Himachal Pradesh, Kerala, Rajasthan, Gujarat, Sikkim & Darjeeling, North East India, Uttarakhand, Andaman Islands, Lakshadweep, Maharashtra, Goa, Karnataka, Tamil Nadu, Andhra Pradesh, Madhya Pradesh, Uttar Pradesh, Odisha, Chhattisgarh, West Bengal.
+- Asia & South East Asia destinations: Thailand, Singapore, Malaysia, Singapore & Malaysia, Bali (Indonesia), Vietnam, Cambodia, Laos, Philippines, Sri Lanka, Nepal, Bhutan, Maldives, Hong Kong & Macau, Japan, South Korea.
+- Middle East destinations: Dubai (UAE), Abu Dhabi (UAE), Dubai & Abu Dhabi, Oman, Jordan.
+- Africa destinations: Mauritius, Seychelles, South Africa, Kenya, Tanzania & Zanzibar, Egypt, Morocco, Zanzibar.
+- Australia & New Zealand destinations: Australia, New Zealand, Australia & New Zealand, Fiji.
 - 19 end-to-end services including Customised Private Holidays, Luxury Holidays, Senior Citizen Tours, Women's Special Tours, Pilgrimage Tours, Force Urbania & Tempo Traveller private luxury fleet, vetted 4-star/5-star/heritage palace hotels, air/train/passport assistance, and 24/7 WhatsApp concierge across GMT, EST, AEST, and IST.
 
 Guidelines for your responses:
@@ -55,11 +59,9 @@ app.post('/api/travel-assistant', async (req, res) => {
   try {
     const body = req.body as {
       messages?: ChatMessage[];
-      currency?: string;
     };
 
     const messages = Array.isArray(body?.messages) ? body.messages : [];
-    const currency = typeof body?.currency === 'string' ? body.currency : 'GBP';
 
     if (messages.length === 0) {
       res.status(400).json({ error: 'Please provide a message to start the conversation.' });
@@ -79,7 +81,7 @@ app.post('/api/travel-assistant', async (req, res) => {
       .map((m) => `${m.role === 'user' ? 'Traveler' : 'Cara Concierge'}: ${String(m.content).slice(0, 1000)}`)
       .join('\n');
 
-    const prompt = `Traveler's selected display currency: ${currency}\n\nConversation so far:\n${conversationTranscript}\n\nRespond as Cara Concierge to the latest message.`;
+    const prompt = `Conversation so far:\n${conversationTranscript}\n\nRespond as Cara Concierge to the latest message.`;
 
     const response = await ai.models.generateContent({
       model: 'gemini-4-hydrogen',

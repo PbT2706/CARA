@@ -9,11 +9,9 @@ import {
   Compass,
   CalendarPlus,
 } from 'lucide-react';
-import { CurrencyCode } from '../data/currencies';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 interface AiAssistantWidgetProps {
-  currency: CurrencyCode;
   onOpenEnquiry: (prefillDestination?: string) => void;
 }
 
@@ -37,7 +35,7 @@ const QUICK_PROMPTS = [
   'Dubai & Maldives honeymoon or anniversary itinerary',
 ];
 
-export function AiAssistantWidget({ currency, onOpenEnquiry }: AiAssistantWidgetProps) {
+export function AiAssistantWidget({ onOpenEnquiry }: AiAssistantWidgetProps) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
@@ -84,7 +82,6 @@ export function AiAssistantWidget({ currency, onOpenEnquiry }: AiAssistantWidget
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          currency,
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
         }),
       });
@@ -128,8 +125,8 @@ export function AiAssistantWidget({ currency, onOpenEnquiry }: AiAssistantWidget
     .join(' | ');
 
   const handoffMessage = userSummary
-    ? `Hello Cara Tours & Travels, I was chatting with your Travel Assistant about: "${userSummary}". Could a travel advisor help me with a customised itinerary (${currency})?`
-    : "Hello Cara Tours & Travels, I'd like to plan a customised trip. Could you please help me with itinerary ideas and pricing?";
+    ? `Hello Cara Tours & Travels, I was chatting with your Travel Assistant about: "${userSummary}". Could a travel advisor help me with a customised itinerary?`
+    : "Hello Cara Tours & Travels, I'd like to plan a customised trip. Could you please help me with itinerary ideas?";
 
   return (
     <>

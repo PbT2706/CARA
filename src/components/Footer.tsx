@@ -238,8 +238,8 @@ export function Footer({
                   'Gujarat & Kutch (Rann Utsav)',
                   'Rajasthan Heritage Palaces',
                   'Kerala Backwaters',
-                  'Ladakh & Himachal Pradesh',
-                  'Chardham Yatra & 12 Jyotirlinga',
+                  'Himachal Pradesh & Uttarakhand',
+                  'Sikkim, Darjeeling & North East',
                   'Andaman & Lakshadweep',
                 ].map((label) => (
                   <li key={label}>
@@ -255,37 +255,37 @@ export function Footer({
               </ul>
             </div>
 
-            {/* International & Services */}
+            {/* World Regions & Services */}
             <div className="lg:col-span-2">
               <h3 className="font-editorial text-base font-semibold text-[#FAF7F2]">
-                Global &amp; Desk
+                World Regions
               </h3>
               <ul className="mt-3 space-y-1 text-sm text-[#FAF7F2]/75 sm:mt-4 sm:space-y-2">
-                {[
-                  'Dubai & UAE',
-                  'Maldives & Mauritius',
-                  'Bali, Thailand & Vietnam',
-                  'Turkey & Africa Safaris',
-                  'Australia & New Zealand',
-                ].map((label) => (
-                  <li key={label}>
+                {(
+                  [
+                    { label: 'Asia & South East Asia', region: 'asia' },
+                    { label: 'Middle East', region: 'middle-east' },
+                    { label: 'Africa', region: 'africa' },
+                    { label: 'Australia & New Zealand', region: 'australia-nz' },
+                  ] as const
+                ).map((item) => (
+                  <li key={item.region}>
                     <button
                       type="button"
-                      onClick={() => onNavigateRegion('international')}
+                      onClick={() => onNavigateRegion(item.region)}
                       className="inline-flex min-h-[36px] cursor-pointer items-center text-left transition-colors hover:text-[#D8B465] sm:min-h-0"
                     >
-                      {label}
+                      {item.label}
                     </button>
                   </li>
                 ))}
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onOpenEnquiry('Force Urbania / Tempo Traveller')}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center text-left text-[#D8B465] hover:underline sm:min-h-0"
+                  <a
+                    href="#fleet"
+                    className="inline-flex min-h-[36px] items-center text-left text-[#D8B465] hover:underline sm:min-h-0"
                   >
-                    Force Urbania &amp; Fleet
-                  </button>
+                    Car Rental &amp; Luxury Vehicles
+                  </a>
                 </li>
               </ul>
             </div>
