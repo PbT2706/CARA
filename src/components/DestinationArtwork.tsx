@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CardArtMotif } from '../data/destinations';
 
 interface DestinationArtworkProps {
@@ -21,6 +21,10 @@ export function DestinationArtwork({
   const [imgFailed, setImgFailed] = useState(false);
   const [c1, c2, c3] = palette;
 
+  useEffect(() => {
+    setImgFailed(false);
+  }, [image]);
+
   if (image && !imgFailed) {
     return (
       <div className={`relative overflow-hidden bg-[#122334] ${className}`}>
@@ -34,7 +38,7 @@ export function DestinationArtwork({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1824]/65 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1824]/60 via-transparent to-transparent"
         />
       </div>
     );

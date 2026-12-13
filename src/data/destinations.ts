@@ -1,3 +1,18 @@
+import heroRannKutchImg from '../assets/images/hero_rann_kutch_1795932135296.jpg';
+import heroRajasthanPalaceImg from '../assets/images/hero_rajasthan_palace_1795932137100.jpg';
+import heroKeralaBackwatersImg from '../assets/images/hero_kerala_backwaters_1795932137531.jpg';
+import heroInternationalEscapeImg from '../assets/images/hero_international_escape_1795932138181.jpg';
+import spotlightRannTentCityImg from '../assets/images/spotlight_rann_tent_city_1795932139765.jpg';
+import travelersHeritageFamilyImg from '../assets/images/travelers_heritage_family_1795932141211.jpg';
+import expCharDhamImg from '../assets/images/exp_char_dham_1797072920853.jpg';
+import expJyotirlingaImg from '../assets/images/exp_jyotirlinga_1797072922127.jpg';
+import destHimalayasValleysImg from '../assets/images/dest_himalayas_valleys_1797075126995.jpg';
+import destTropicalIslandsImg from '../assets/images/dest_tropical_islands_1797075127091.jpg';
+import destAsiaSkylineImg from '../assets/images/dest_asia_skyline_1797075128465.jpg';
+import destDubaiMiddleEastImg from '../assets/images/dest_dubai_middle_east_1797075128158.jpg';
+import destAfricaSafariImg from '../assets/images/dest_africa_safari_1797075129978.jpg';
+import destAustraliaNzImg from '../assets/images/dest_australia_nz_1797075129377.jpg';
+
 export type PackageRegion =
   | 'domestic'
   | 'asia'
@@ -115,12 +130,20 @@ export interface HolidayPackage {
 }
 
 export const GENERATED_IMAGES = {
-  rannKutch: '/src/assets/images/hero_rann_kutch_1795932135296.jpg',
-  rajasthanPalace: '/src/assets/images/hero_rajasthan_palace_1795932137100.jpg',
-  keralaBackwaters: '/src/assets/images/hero_kerala_backwaters_1795932137531.jpg',
-  internationalEscape: '/src/assets/images/hero_international_escape_1795932138181.jpg',
-  rannTentCity: '/src/assets/images/spotlight_rann_tent_city_1795932139765.jpg',
-  familyHeritage: '/src/assets/images/travelers_heritage_family_1795932141211.jpg',
+  rannKutch: heroRannKutchImg,
+  rajasthanPalace: heroRajasthanPalaceImg,
+  keralaBackwaters: heroKeralaBackwatersImg,
+  internationalEscape: heroInternationalEscapeImg,
+  rannTentCity: spotlightRannTentCityImg,
+  familyHeritage: travelersHeritageFamilyImg,
+  himalayanTemple: expCharDhamImg,
+  sacredTemple: expJyotirlingaImg,
+  himalayasValleys: destHimalayasValleysImg,
+  tropicalIslands: destTropicalIslandsImg,
+  asiaSkyline: destAsiaSkylineImg,
+  dubaiMiddleEast: destDubaiMiddleEastImg,
+  africaSafari: destAfricaSafariImg,
+  australiaNz: destAustraliaNzImg,
 } as const;
 
 export const TRAVEL_THEMES: TravelTheme[] = [
@@ -2053,18 +2076,104 @@ export const AUSTRALIA_NZ_PACKAGES: HolidayPackage[] = [
   },
 ];
 
+const DESTINATION_IMAGE_MAP: Record<string, string> = {
+  // Domestic India
+  'himachal-pradesh': GENERATED_IMAGES.himalayasValleys,
+  kerala: GENERATED_IMAGES.keralaBackwaters,
+  rajasthan: GENERATED_IMAGES.rajasthanPalace,
+  gujarat: GENERATED_IMAGES.rannKutch,
+  'sikkim-darjeeling': GENERATED_IMAGES.himalayasValleys,
+  'north-east-india': GENERATED_IMAGES.himalayasValleys,
+  uttarakhand: GENERATED_IMAGES.himalayanTemple,
+  'andaman-islands': GENERATED_IMAGES.tropicalIslands,
+  lakshadweep: GENERATED_IMAGES.internationalEscape,
+  maharashtra: GENERATED_IMAGES.rajasthanPalace,
+  goa: GENERATED_IMAGES.tropicalIslands,
+  karnataka: GENERATED_IMAGES.keralaBackwaters,
+  'tamil-nadu': GENERATED_IMAGES.sacredTemple,
+  'andhra-pradesh': GENERATED_IMAGES.sacredTemple,
+  'madhya-pradesh': GENERATED_IMAGES.sacredTemple,
+  'uttar-pradesh': GENERATED_IMAGES.rajasthanPalace,
+  odisha: GENERATED_IMAGES.sacredTemple,
+  chhattisgarh: GENERATED_IMAGES.himalayasValleys,
+  'west-bengal': GENERATED_IMAGES.himalayasValleys,
+
+  // Asia & South East Asia
+  thailand: GENERATED_IMAGES.tropicalIslands,
+  singapore: GENERATED_IMAGES.asiaSkyline,
+  malaysia: GENERATED_IMAGES.asiaSkyline,
+  'singapore-malaysia': GENERATED_IMAGES.asiaSkyline,
+  'bali-indonesia': GENERATED_IMAGES.tropicalIslands,
+  vietnam: GENERATED_IMAGES.tropicalIslands,
+  cambodia: GENERATED_IMAGES.sacredTemple,
+  laos: GENERATED_IMAGES.himalayasValleys,
+  philippines: GENERATED_IMAGES.tropicalIslands,
+  'sri-lanka': GENERATED_IMAGES.keralaBackwaters,
+  nepal: GENERATED_IMAGES.himalayasValleys,
+  bhutan: GENERATED_IMAGES.himalayanTemple,
+  maldives: GENERATED_IMAGES.internationalEscape,
+  'hong-kong-macau': GENERATED_IMAGES.asiaSkyline,
+  japan: GENERATED_IMAGES.asiaSkyline,
+  'south-korea': GENERATED_IMAGES.asiaSkyline,
+
+  // Middle East
+  'dubai-uae': GENERATED_IMAGES.dubaiMiddleEast,
+  'abu-dhabi-uae': GENERATED_IMAGES.dubaiMiddleEast,
+  'dubai-abu-dhabi': GENERATED_IMAGES.dubaiMiddleEast,
+  oman: GENERATED_IMAGES.rannTentCity,
+  jordan: GENERATED_IMAGES.rannKutch,
+
+  // Africa
+  mauritius: GENERATED_IMAGES.internationalEscape,
+  seychelles: GENERATED_IMAGES.tropicalIslands,
+  'south-africa': GENERATED_IMAGES.africaSafari,
+  kenya: GENERATED_IMAGES.africaSafari,
+  'tanzania-zanzibar': GENERATED_IMAGES.africaSafari,
+  egypt: GENERATED_IMAGES.rannTentCity,
+  morocco: GENERATED_IMAGES.rajasthanPalace,
+  zanzibar: GENERATED_IMAGES.tropicalIslands,
+
+  // Australia & New Zealand
+  australia: GENERATED_IMAGES.australiaNz,
+  'new-zealand': GENERATED_IMAGES.australiaNz,
+  'australia-new-zealand': GENERATED_IMAGES.australiaNz,
+  fiji: GENERATED_IMAGES.internationalEscape,
+};
+
+const MOTIF_FALLBACK_IMAGE: Record<CardArtMotif, string> = {
+  desert: GENERATED_IMAGES.rannKutch,
+  palace: GENERATED_IMAGES.rajasthanPalace,
+  backwaters: GENERATED_IMAGES.keralaBackwaters,
+  mountains: GENERATED_IMAGES.himalayasValleys,
+  coast: GENERATED_IMAGES.tropicalIslands,
+  temple: GENERATED_IMAGES.sacredTemple,
+  island: GENERATED_IMAGES.internationalEscape,
+  skyline: GENERATED_IMAGES.asiaSkyline,
+  safari: GENERATED_IMAGES.africaSafari,
+  heritage: GENERATED_IMAGES.rajasthanPalace,
+};
+
+function hydratePackageImages(list: HolidayPackage[]): HolidayPackage[] {
+  for (const pkg of list) {
+    if (!pkg.featuredImage) {
+      pkg.featuredImage = DESTINATION_IMAGE_MAP[pkg.id] ?? MOTIF_FALLBACK_IMAGE[pkg.artMotif];
+    }
+  }
+  return list;
+}
+
 export const PACKAGES_BY_REGION: Record<PackageRegion, HolidayPackage[]> = {
-  domestic: DOMESTIC_PACKAGES,
-  asia: ASIA_PACKAGES,
-  'middle-east': MIDDLE_EAST_PACKAGES,
-  africa: AFRICA_PACKAGES,
-  'australia-nz': AUSTRALIA_NZ_PACKAGES,
+  domestic: hydratePackageImages(DOMESTIC_PACKAGES),
+  asia: hydratePackageImages(ASIA_PACKAGES),
+  'middle-east': hydratePackageImages(MIDDLE_EAST_PACKAGES),
+  africa: hydratePackageImages(AFRICA_PACKAGES),
+  'australia-nz': hydratePackageImages(AUSTRALIA_NZ_PACKAGES),
 };
 
 export const ALL_PACKAGES: HolidayPackage[] = [
-  ...DOMESTIC_PACKAGES,
-  ...ASIA_PACKAGES,
-  ...MIDDLE_EAST_PACKAGES,
-  ...AFRICA_PACKAGES,
-  ...AUSTRALIA_NZ_PACKAGES,
+  ...PACKAGES_BY_REGION.domestic,
+  ...PACKAGES_BY_REGION.asia,
+  ...PACKAGES_BY_REGION['middle-east'],
+  ...PACKAGES_BY_REGION.africa,
+  ...PACKAGES_BY_REGION['australia-nz'],
 ];
