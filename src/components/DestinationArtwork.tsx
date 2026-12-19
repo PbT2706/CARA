@@ -33,6 +33,7 @@ export function DestinationArtwork({
           alt={title}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />

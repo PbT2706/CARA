@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Compass, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { Reveal } from './Reveal';
 import rannUtsavImg from '../assets/images/spotlight_rann_tent_city_1795932139765.jpg';
 import cordeliaCruiseImg from '../assets/images/exp_cordelia_cruise_1797072920465.jpg';
 import charDhamImg from '../assets/images/exp_char_dham_1797072920853.jpg';
@@ -101,6 +102,7 @@ function ExperienceCardImage({ src, alt, title }: { src: string; alt: string; ti
         alt={alt}
         referrerPolicy="no-referrer"
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
@@ -120,7 +122,7 @@ export function SpecialExperiencesSection({ onOpenEnquiry }: SpecialExperiencesS
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Heading */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-xs font-medium text-[#B85D3B] sm:text-sm">
               Signature Journeys · Festivals, Cruises &amp; Sacred Pilgrimages
@@ -145,14 +147,14 @@ export function SpecialExperiencesSection({ onOpenEnquiry }: SpecialExperiencesS
               <ArrowUpRight className="h-4 w-4 text-[#D8B465]" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* 4 Special Experience Cards */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 sm:mt-10 sm:gap-7">
+        <Reveal className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 sm:mt-10 sm:gap-7">
           {SPECIAL_EXPERIENCES.map((experience) => (
             <article
               key={experience.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-white transition-colors duration-200 hover:border-[#C59B43] sm:rounded-lg"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 sm:rounded-lg"
             >
               <ExperienceCardImage
                 src={experience.image}
@@ -208,7 +210,7 @@ export function SpecialExperiencesSection({ onOpenEnquiry }: SpecialExperiencesS
               </div>
             </article>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

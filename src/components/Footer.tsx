@@ -110,6 +110,7 @@ export function Footer({
                   alt={post.caption}
                   referrerPolicy="no-referrer"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0C1824]/85 via-[#0C1824]/25 to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">

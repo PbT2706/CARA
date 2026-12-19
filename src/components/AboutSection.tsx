@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { GENERATED_IMAGES } from '../data/destinations';
+import { Reveal } from './Reveal';
+import { CountUp } from './CountUp';
 
 interface AboutSectionProps {
   onOpenEnquiry: (prefillDestination?: string) => void;
@@ -38,7 +40,7 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Brand Story */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <p className="text-sm font-medium text-[#D8B465]">
               About Cara Tours &amp; Travels · Since 2016
             </p>
@@ -93,15 +95,17 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
                 <span>Zero Call-Center Scripts</span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Visual Heritage Card + Timeline */}
-          <div className="space-y-6 lg:col-span-5">
+          <Reveal delay={0.15} className="space-y-6 lg:col-span-5">
             <div className="overflow-hidden rounded-xl border border-[#FAF7F2]/15 bg-[#1B334B] sm:rounded-lg">
               <img
                 src={GENERATED_IMAGES.familyHeritage}
                 alt="Multi-generational family enjoying a serene heritage holiday in India"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="grid grid-cols-3 divide-x divide-[#FAF7F2]/15 px-3 py-4 text-center sm:px-4">
@@ -113,13 +117,13 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
                 </div>
                 <div>
                   <p className="font-editorial text-2xl font-semibold tabular-nums text-[#D8B465]">
-                    100%
+                    <CountUp value={100} suffix="%" />
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#FAF7F2]/75">Customised Trips</p>
                 </div>
                 <div>
                   <p className="font-editorial text-2xl font-semibold tabular-nums text-[#D8B465]">
-                    18+
+                    <CountUp value={18} suffix="+" />
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#FAF7F2]/75">Guest Countries</p>
                 </div>
@@ -147,7 +151,7 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
                 ))}
               </ol>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

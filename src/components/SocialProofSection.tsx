@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Star, Play, X, ArrowRight, ZoomIn } from 'lucide-react';
 import {
   CUSTOMER_TESTIMONIALS,
-  GOOGLE_RATING_SUMMARY,
-  GOOGLE_REVIEWS,
   INTERNATIONAL_EXPERIENCE_PILLARS,
   PHOTO_GALLERY_ITEMS,
   VIDEO_REELS,
@@ -11,6 +9,9 @@ import {
   VideoReelItem,
 } from '../data/socialProof';
 import { GENERATED_IMAGES } from '../data/destinations';
+import { useGoogleReviews } from '../hooks/useGoogleReviews';
+import { Reveal } from './Reveal';
+import { CountUp } from './CountUp';
 
 interface SocialProofSectionProps {
   onOpenVideo: (reel: VideoReelItem) => void;
@@ -24,6 +25,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
   const [activeTab, setActiveTab] = useState<ProofTab>('reviews');
   const [photoFilter, setPhotoFilter] = useState<PhotoFilter>('All');
   const [lightboxPhoto, setLightboxPhoto] = useState<PhotoGalleryItem | null>(null);
+  const googleReviews = useGoogleReviews();
 
   const filteredPhotos =
     photoFilter === 'All'
@@ -34,7 +36,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
     <section id="stories" className="border-t border-[#E6DDD0] bg-white py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Heading + Horizontal Swipeable Tab Controls on Mobile */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+        <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#B85D3B] sm:text-sm">
               Traveler Stories &amp; Verified Social Proof
@@ -78,7 +80,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
               </button>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* TAB 1: GOOGLE REVIEWS + CUSTOMER TESTIMONIALS */}
         {activeTab === 'reviews' && (
@@ -108,9 +110,11 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-editorial text-2xl font-bold tabular-nums text-[#122334]">
-                      {GOOGLE_RATING_SUMMARY.score}
-                    </span>
+                    <CountUp
+                      value={Number(googleReviews.score) || 0}
+                      decimals={1}
+                      className="font-editorial text-2xl font-bold tabular-nums text-[#122334]"
+                    />
                     <div className="flex items-center text-[#C59B43]">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} className="h-4 w-4 fill-current" />
@@ -118,7 +122,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                     </div>
                   </div>
                   <p className="text-xs leading-snug text-[#475569]">
-                    Google Verified Rating · {GOOGLE_RATING_SUMMARY.totalReviews} reviews across
+                    Google Verified Rating · {googleReviews.totalReviews} reviews across
                     UK, USA, Australia, Canada, Italy &amp; Africa
                   </p>
                 </div>
@@ -145,10 +149,10 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                 </span>
               </div>
               <div className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-                {GOOGLE_REVIEWS.map((review) => (
+                {googleReviews.reviews.map((review) => (
                   <article
                     key={review.id}
-                    className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-xl border border-[#E6DDD0] bg-white p-5 md:w-auto md:max-w-none md:rounded-lg"
+                    className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-xl border border-[#E6DDD0] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 md:w-auto md:max-w-none md:rounded-lg"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -165,10 +169,14 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
 
                     <div className="mt-4 border-t border-[#E6DDD0] pt-3">
                       <p className="text-sm font-semibold text-[#122334]">
-                        {review.author}{' '}
-                        <span className="font-normal text-[#64748B]">— {review.origin}</span>
+                        {review.author}
+                        {review.origin && (
+                          <span className="font-normal text-[#64748B]"> — {review.origin}</span>
+                        )}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#64748B]">{review.tripTaken}</p>
+                      {review.tripTaken && (
+                        <p className="mt-0.5 text-xs text-[#64748B]">{review.tripTaken}</p>
+                      )}
                     </div>
                   </article>
                 ))}
@@ -195,7 +203,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                 {CUSTOMER_TESTIMONIALS.map((story) => (
                   <article
                     key={story.id}
-                    className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-5 md:w-auto md:max-w-none md:rounded-lg md:p-6"
+                    className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 md:w-auto md:max-w-none md:rounded-lg md:p-6"
                   >
                     <div>
                       <p className="text-xs font-medium text-[#B85D3B]">
@@ -259,6 +267,8 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                       src={photo.image}
                       alt={photo.title}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                     <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#0C1824]/65 text-white sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
@@ -299,6 +309,8 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                       src={reel.thumbnail}
                       alt={reel.title}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                     <div
@@ -339,6 +351,8 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                   src={GENERATED_IMAGES.familyHeritage}
                   alt="Three generations traveling comfortably together through heritage India"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full max-h-[300px] w-full object-cover lg:max-h-none lg:min-h-[320px]"
                 />
               </div>
@@ -421,6 +435,8 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                     src={reel.thumbnail}
                     alt={reel.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0C1824]/90 via-[#0C1824]/30 to-transparent" />
@@ -469,6 +485,8 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
               src={lightboxPhoto.image}
               alt={lightboxPhoto.title}
               referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="max-h-[60dvh] w-full object-cover sm:max-h-[70vh]"
             />
             <div className="pb-safe flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">

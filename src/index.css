@@ -49,6 +49,63 @@
   }
 }
 
+/* Lightweight scroll-reveal — CSS only, driven by a tiny IntersectionObserver.
+   Default is fully VISIBLE; the hidden state is only applied client-side and is
+   always undone (observer or a safety timeout), so content can never get stuck. */
+.reveal {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero headline entrance — ends on the visible state (fill: both), never stuck */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-hidden,
+  .reveal-shown {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
+
+/* Slow Ken-Burns drift applied to the active hero slide for a living backdrop */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1.2%, 0);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
 /* Mobile-friendly horizontal scroll strips without visible scrollbar chrome */
 .no-scrollbar {
   -ms-overflow-style: none;

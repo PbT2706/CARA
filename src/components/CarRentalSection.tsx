@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Car, Check, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { Reveal } from './Reveal';
 import fleetCarRentalImg from '../assets/images/fleet_car_rental_1797072521653.jpg';
 import fleetTempoTravellerImg from '../assets/images/fleet_tempo_traveller_1797072522652.jpg';
 import fleetUrbaniaVanImg from '../assets/images/fleet_urbania_van_1797072524246.jpg';
@@ -116,6 +117,7 @@ function FleetCardImage({ src, alt, title }: { src: string; alt: string; title: 
         alt={alt}
         referrerPolicy="no-referrer"
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
@@ -135,7 +137,7 @@ export function CarRentalSection({ onOpenEnquiry }: CarRentalSectionProps) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-xs font-medium text-[#B85D3B] sm:text-sm">
               Private Chauffeur &amp; Self-Drive Fleet · Bhuj, Gujarat &amp; Pan-India
@@ -162,14 +164,14 @@ export function CarRentalSection({ onOpenEnquiry }: CarRentalSectionProps) {
               <ArrowUpRight className="h-4 w-4 text-[#D8B465]" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* 4 Vehicle Categories Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 sm:mt-10 sm:gap-7">
+        <Reveal className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 sm:mt-10 sm:gap-7">
           {FLEET_CATEGORIES.map((category) => (
             <article
               key={category.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-white transition-colors duration-200 hover:border-[#C59B43] sm:rounded-lg"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 sm:rounded-lg"
             >
               <FleetCardImage
                 src={category.image}
@@ -235,7 +237,7 @@ export function CarRentalSection({ onOpenEnquiry }: CarRentalSectionProps) {
               </div>
             </article>
           ))}
-        </div>
+        </Reveal>
 
         {/* Fleet Standards Bar */}
         <div className="mt-8 rounded-xl bg-[#122334] px-5 py-6 text-[#FAF7F2] sm:mt-10 sm:rounded-lg sm:px-8 sm:py-7">

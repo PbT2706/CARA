@@ -1,7 +1,7 @@
 import { type MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { GENERATED_IMAGES } from '../data/destinations';
-import { GOOGLE_RATING_SUMMARY } from '../data/socialProof';
+import { useGoogleReviews } from '../hooks/useGoogleReviews';
 
 interface HeroSectionProps {
   onOpenEnquiry: (prefillDestination?: string) => void;
@@ -37,6 +37,7 @@ const HERO_SLIDES = [
 export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const googleReviews = useGoogleReviews();
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const activeIndexRef = useRef(0);
@@ -152,7 +153,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
       }}
     >
       {/* Full-Bleed Scrollable Editorial Showcase */}
-      <div className="relative min-h-[500px] w-full overflow-hidden bg-[#0C1824] sm:min-h-[620px] lg:min-h-[700px]">
+      <div className="relative min-h-[500px] w-full overflow-hidden bg-[#0C1824] sm:min-h-[min(620px,86vh)] lg:min-h-[min(700px,82vh)]">
         {/* Horizontally scrollable 4-image track (native swipe on touch + drag on desktop) */}
         <div
           ref={trackRef}
@@ -183,7 +184,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               : 'cursor-grab snap-x snap-mandatory scroll-smooth'
           }`}
         >
-          {HERO_SLIDES.map((slide) => (
+          {HERO_SLIDES.map((slide, idx) => (
             <div
               key={slide.id}
               className="relative h-full w-full shrink-0 snap-center snap-always"
@@ -193,7 +194,12 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
                 alt={slide.label}
                 draggable={false}
                 referrerPolicy="no-referrer"
-                className="h-full w-full select-none object-cover object-center"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                decoding="async"
+                className={`h-full w-full select-none object-cover object-center ${
+                  idx === activeIndex ? 'animate-kenburns' : ''
+                }`}
               />
             </div>
           ))}
@@ -206,8 +212,8 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
         />
 
         {/* Editorial Content Overlay (pointer-events-none wrapper, pointer-events-auto on controls) */}
-        <div className="pointer-events-none relative z-20 mx-auto flex min-h-[500px] max-w-7xl flex-col justify-end px-4 pb-8 pt-14 sm:min-h-[620px] sm:px-6 sm:pb-16 sm:pt-20 lg:min-h-[700px] lg:pb-20">
-          <div className="max-w-3xl">
+        <div className="pointer-events-none relative z-20 mx-auto flex min-h-[500px] max-w-7xl flex-col justify-end px-4 pb-8 pt-14 sm:min-h-[min(620px,86vh)] sm:px-6 sm:pb-16 sm:pt-20 lg:min-h-[min(700px,82vh)] lg:pb-20">
+          <div className="max-w-3xl animate-fade-up">
             <p className="mb-3 text-xs font-medium tracking-wide text-[#D8B465] sm:mb-4 sm:text-sm">
               Bhuj, Kutch, Gujarat · Established 2016
             </p>
@@ -354,15 +360,15 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1">
                 <span className="text-xs font-bold tabular-nums text-[#122334] sm:text-sm">
-                  {GOOGLE_RATING_SUMMARY.score}
+                  {googleReviews.score}
                 </span>
-                <div className="flex items-center text-[#C59B43]" aria-label="4.9 out of 5 stars">
+                <div className="flex items-center text-[#C59B43]" aria-label={`${googleReviews.score} out of 5 stars`}>
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5" />
                   ))}
                 </div>
                 <span className="text-[11px] tabular-nums text-[#64748B] sm:text-xs">
-                  ({GOOGLE_RATING_SUMMARY.totalReviews})
+                  ({googleReviews.totalReviews})
                 </span>
               </div>
             </div>

@@ -1,6 +1,7 @@
 import { MapPin, Clock, Phone, Mail, MessageCircle } from 'lucide-react';
 import { QuickEnquiryForm } from './QuickEnquiryForm';
 import { BhujOfficeMap } from './BhujOfficeMap';
+import { Reveal } from './Reveal';
 import {
   buildWhatsAppUrl,
   OFFICE_EMAIL,
@@ -11,7 +12,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="border-t border-[#E6DDD0] bg-[#FAF7F2] py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-[#B85D3B]">
             Start Planning · Bhuj Head Office &amp; Global Concierge
           </p>
@@ -22,11 +23,11 @@ export function ContactSection() {
             Share your preferred destinations and travel dates below. Our advisors in Bhuj reply
             personally with a clear, custom-paced proposal and transparent pricing in your currency.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:gap-10 lg:grid-cols-12">
           {/* Left Column: Embedded Quick Enquiry Form */}
-          <div className="rounded-xl border border-[#E6DDD0] bg-white p-5 sm:rounded-lg sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-[#E6DDD0] bg-white p-5 shadow-sm sm:rounded-lg sm:p-8 lg:col-span-7">
             <h3 className="font-editorial text-2xl font-semibold text-[#122334]">
               Quick Trip Enquiry
             </h3>
@@ -40,7 +41,7 @@ export function ContactSection() {
 
           {/* Right Column: Office Details + Working Hours + Interactive Google Map */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-            <div className="rounded-xl border border-[#E6DDD0] bg-white p-5 sm:rounded-lg sm:p-6">
+            <div className="rounded-xl border border-[#E6DDD0] bg-white p-5 shadow-sm sm:rounded-lg sm:p-6">
               <h3 className="font-editorial text-xl font-semibold text-[#122334]">
                 Cara Tours &amp; Travels — Bhuj Office
               </h3>

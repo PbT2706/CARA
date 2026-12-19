@@ -8,6 +8,7 @@ import {
   REGION_META_MAP,
 } from '../data/destinations';
 import { DestinationArtwork } from './DestinationArtwork';
+import { Reveal } from './Reveal';
 
 interface PackagesSectionProps {
   activeRegion: PackageRegion;
@@ -38,7 +39,7 @@ export function PackagesSection({
     <section id="destinations" className="border-t border-[#E6DDD0] bg-white py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Heading */}
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <p className="text-xs font-medium text-[#B85D3B] sm:text-sm">
             Curated Journeys · 100% Bespoke Private Itineraries
           </p>
@@ -48,7 +49,7 @@ export function PackagesSection({
           <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:mt-3 sm:text-base">
             {regionMeta.description}
           </p>
-        </div>
+        </Reveal>
 
         {/* Regional Tabs — Horizontally swipeable on mobile, clean wrapped bar on larger screens */}
         <div
@@ -77,8 +78,8 @@ export function PackagesSection({
           })}
         </div>
 
-        {/* Packages Grid */}
-        <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-9 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        {/* Packages Grid — keyed by region so it re-reveals on tab switch */}
+        <Reveal key={activeRegion} className="mt-7 grid grid-cols-1 gap-5 sm:mt-9 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {packages.map((pkg, idx) => {
             // On mobile (< sm), keep initial scroll concise unless expanded
             const hiddenOnMobileOnly = !showAllMobile && idx >= MOBILE_INITIAL_COUNT;
@@ -86,7 +87,7 @@ export function PackagesSection({
             return (
               <article
                 key={pkg.id}
-                className={`group flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-[#FAF7F2]/60 transition-colors duration-200 hover:border-[#C59B43] sm:rounded-lg ${
+                className={`group flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-[#FAF7F2]/60 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 sm:rounded-lg ${
                   hiddenOnMobileOnly ? 'hidden sm:flex' : 'flex'
                 }`}
               >
@@ -163,7 +164,7 @@ export function PackagesSection({
               </article>
             );
           })}
-        </div>
+        </Reveal>
 
         {/* Mobile-only Progressive Disclosure Toggle for smooth thumb browsing */}
         {packages.length > MOBILE_INITIAL_COUNT && (

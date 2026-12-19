@@ -12,6 +12,41 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '1mb' }));
 
+// ---------------------------------------------------------------------------
+// Google Sheets forwarding (via a Google Apps Script Web App)
+// Set SHEETS_WEBHOOK_URL to the deployed Apps Script /exec URL. Each enquiry
+// or newsletter signup is appended as a row. Forwarding is best-effort and
+// never blocks the visitor response — the in-memory store below is the backup.
+// See docs/google-sheets-setup.md for the Apps Script and deployment steps.
+// ---------------------------------------------------------------------------
+async function forwardToSheet(
+  sheet: 'Enquiries' | 'Newsletter',
+  record: Record<string, unknown>,
+): Promise<void> {
+  const url = process.env.SHEETS_WEBHOOK_URL;
+  if (!url) return;
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sheet,
+        token: process.env.SHEETS_SHARED_TOKEN || '',
+        record,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    if (!res.ok) {
+      console.error(`Google Sheets forward failed (${sheet}): HTTP ${res.status}`);
+    }
+  } catch (err) {
+    console.error(`Google Sheets forward error (${sheet}):`, err);
+  }
+}
+
 // Initialize server-side Gemini client with required telemetry header
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -164,6 +199,7 @@ app.post('/api/enquiries', (req, res) => {
   };
 
   enquiriesStore.push(record);
+  void forwardToSheet('Enquiries', record);
   res.status(201).json({
     success: true,
     referenceId,
@@ -180,13 +216,106 @@ app.post('/api/newsletter', (req, res) => {
 
   const normalized = email.trim().toLowerCase();
   if (!newsletterStore.some((item) => item.email === normalized)) {
-    newsletterStore.push({ email: normalized, subscribedAt: new Date().toISOString() });
+    const record = { email: normalized, subscribedAt: new Date().toISOString() };
+    newsletterStore.push(record);
+    void forwardToSheet('Newsletter', record);
   }
 
   res.status(201).json({
     success: true,
     message: 'You are subscribed to Cara Tours & Travels seasonal dispatches.',
   });
+});
+
+// ---------------------------------------------------------------------------
+// GET /api/google-reviews — live rating + recent reviews from Google Places.
+// Configure GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID to go live; without them
+// the endpoint returns 503 and the client falls back to curated review data.
+// Cached in-memory for 6h to stay well within Places API quota.
+// ---------------------------------------------------------------------------
+interface NormalizedReview {
+  id: string;
+  author: string;
+  origin: string;
+  rating: number;
+  dateLabel: string;
+  tripTaken: string;
+  text: string;
+}
+interface ReviewsPayload {
+  score: string;
+  totalReviews: number;
+  reviews: NormalizedReview[];
+}
+
+const REVIEWS_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+let reviewsCache: { data: ReviewsPayload; fetchedAt: number } | null = null;
+
+app.get('/api/google-reviews', async (_req, res) => {
+  const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+  const placeId = process.env.GOOGLE_PLACE_ID;
+
+  if (!apiKey || !placeId) {
+    res.status(503).json({ error: 'Live Google reviews are not configured.' });
+    return;
+  }
+
+  if (reviewsCache && Date.now() - reviewsCache.fetchedAt < REVIEWS_CACHE_TTL_MS) {
+    res.json(reviewsCache.data);
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`,
+      {
+        headers: {
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask': 'rating,userRatingCount,reviews',
+        },
+      },
+    );
+
+    if (!response.ok) {
+      console.error('Places API error:', response.status, await response.text());
+      res.status(502).json({ error: 'Unable to fetch Google reviews right now.' });
+      return;
+    }
+
+    const data = (await response.json()) as {
+      rating?: number;
+      userRatingCount?: number;
+      reviews?: Array<{
+        rating?: number;
+        text?: { text?: string };
+        originalText?: { text?: string };
+        relativePublishTimeDescription?: string;
+        authorAttribution?: { displayName?: string };
+      }>;
+    };
+
+    const payload: ReviewsPayload = {
+      score: (data.rating ?? 0).toFixed(1),
+      totalReviews: data.userRatingCount ?? 0,
+      reviews: (data.reviews ?? [])
+        .filter((r) => (r.text?.text || r.originalText?.text))
+        .map((r, idx) => ({
+          id: `gpr-${idx}`,
+          author: r.authorAttribution?.displayName || 'Google Traveler',
+          origin: '',
+          rating: r.rating ?? 5,
+          dateLabel: r.relativePublishTimeDescription || '',
+          tripTaken: '',
+          text: (r.text?.text || r.originalText?.text || '').slice(0, 600),
+        })),
+    };
+
+    reviewsCache = { data: payload, fetchedAt: Date.now() };
+    res.json(payload);
+  } catch (err) {
+    console.error('Google reviews fetch error:', err);
+    res.status(502).json({ error: 'Unable to fetch Google reviews right now.' });
+  }
 });
 
 app.get('/api/health', (_req, res) => {

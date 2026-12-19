@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Cara Tours and Travels">
+  <rect width="32" height="32" rx="7" fill="#122334"/>
+  <circle cx="16" cy="13" r="6" fill="#D8B465"/>
+  <path d="M3 22 Q10 18 16 21 T29 20 V29 H3 Z" fill="#FAF7F2" opacity="0.92"/>
+  <path d="M3 25 Q12 22 20 25 T29 24 V29 H3 Z" fill="#C59B43" opacity="0.55"/>
+</svg>

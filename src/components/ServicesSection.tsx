@@ -22,6 +22,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { SERVICE_CATEGORIES, ServiceCategory } from '../data/services';
+import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
   onOpenEnquiry: (prefillDestination?: string) => void;
@@ -60,7 +61,7 @@ export function ServicesSection({ onOpenEnquiry }: ServicesSectionProps) {
   return (
     <section id="services" className="border-t border-[#E6DDD0] bg-[#FAF7F2] py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <p className="text-xs font-medium text-[#B85D3B] sm:text-sm">
             End-to-End Travel Desk · 19 Specialist Services
           </p>
@@ -72,7 +73,7 @@ export function ServicesSection({ onOpenEnquiry }: ServicesSectionProps) {
             a gentle senior-friendly pilgrimage, or direct Rann Utsav Tent City reservations, our
             Bhuj desk coordinates every piece seamlessly.
           </p>
-        </div>
+        </Reveal>
 
         {/* Horizontal Swipeable Category Filter Tabs — keeps mobile scanning fast */}
         <div
@@ -133,7 +134,7 @@ export function ServicesSection({ onOpenEnquiry }: ServicesSectionProps) {
                     return (
                       <div
                         key={service.id}
-                        className="group flex flex-col justify-between rounded-xl border border-[#E6DDD0] bg-white p-4 transition-colors duration-200 hover:border-[#C59B43] sm:rounded-lg sm:p-5"
+                        className="group flex flex-col justify-between rounded-xl border border-[#E6DDD0] bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-lg hover:shadow-[#122334]/10 sm:rounded-lg sm:p-5"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-3">

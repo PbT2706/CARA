@@ -16,7 +16,18 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [regionsMenuOpen, setRegionsMenuOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const moreDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  // Subtle elevation once the page is scrolled past the hero top
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Lock background scroll when mobile drawer is open
   useEffect(() => {
@@ -31,6 +42,19 @@ export function Header({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
     };
+  }, [mobileMenuOpen]);
+
+  // Auto-close the mobile drawer once the viewport reaches the lg nav breakpoint
+  // so the background scroll-lock is never left stuck on a resized/rotated laptop.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const handleChange = () => {
+      if (mql.matches) setMobileMenuOpen(false);
+    };
+    handleChange();
+    mql.addEventListener('change', handleChange);
+    return () => mql.removeEventListener('change', handleChange);
   }, [mobileMenuOpen]);
 
   // Close desktop regions dropdown on outside click or Escape
@@ -52,6 +76,25 @@ export function Header({
     };
   }, [regionsMenuOpen]);
 
+  // Close the "More" dropdown on outside click or Escape
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (moreDropdownRef.current && !moreDropdownRef.current.contains(e.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [moreMenuOpen]);
+
   const handleRegionClick = (region: PackageRegion) => {
     setMobileMenuOpen(false);
     setRegionsMenuOpen(false);
@@ -59,7 +102,11 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E6DDD0] bg-[#FAF7F2]/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b border-[#E6DDD0] bg-[#FAF7F2]/95 backdrop-blur-md transition-shadow duration-300 ${
+        scrolled ? 'shadow-lg shadow-[#122334]/5' : ''
+      }`}
+    >
       {/* Top Utility Bar — desktop & tablet only to preserve mobile 15% sticky viewport cap */}
       <div className="hidden border-b border-[#1B334B] bg-[#122334] text-[#FAF7F2] md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-2 text-xs">
@@ -96,7 +143,7 @@ export function Header({
         {/* Zone 2: Clean single-line text links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-5 text-sm font-medium text-[#122334]/80 xl:flex xl:gap-6"
+          className="hidden items-center gap-4 text-sm font-medium text-[#122334]/80 lg:flex xl:gap-6"
         >
           <a href="#home" className="whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]">
             Home
@@ -151,21 +198,53 @@ export function Header({
             )}
           </div>
 
-          <a
-            href="#special-experiences"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]"
-          >
-            Special Experiences
-          </a>
-          <a href="#fleet" className="whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]">
-            Car Rental
-          </a>
           <a href="#services" className="whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]">
             Services
           </a>
-          <a href="#stories" className="whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]">
-            Traveler Stories
-          </a>
+
+          {/* "More" dropdown — keeps the desktop bar lean while every section stays reachable */}
+          <div ref={moreDropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreMenuOpen((prev) => !prev)}
+              aria-expanded={moreMenuOpen}
+              aria-haspopup="menu"
+              className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]"
+            >
+              <span>More</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  moreMenuOpen ? 'rotate-180 text-[#B85D3B]' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {moreMenuOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-full mt-3 w-56 rounded-lg border border-[#E6DDD0] bg-white p-1.5 shadow-xl"
+              >
+                {[
+                  { label: 'Special Experiences', href: '#special-experiences' },
+                  { label: 'Car Rental', href: '#fleet' },
+                  { label: 'Traveler Stories', href: '#stories' },
+                ].map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    onClick={() => setMoreMenuOpen(false)}
+                    className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-medium text-[#122334] transition-colors hover:bg-[#FAF7F2] hover:text-[#B85D3B]"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className="h-3.5 w-3.5 text-[#C59B43]" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
           <a href="#contact" className="whitespace-nowrap shrink-0 transition-colors hover:text-[#B85D3B]">
             Contact
           </a>
@@ -186,7 +265,7 @@ export function Header({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-[#E6DDD0] bg-white text-[#122334] active:scale-95 xl:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-[#E6DDD0] bg-white text-[#122334] active:scale-95 lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -195,7 +274,7 @@ export function Header({
 
       {/* Full-Height Touch-Optimized Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-[#E6DDD0] bg-[#FAF7F2] px-4 pb-8 pt-4 shadow-xl sm:px-6 xl:hidden">
+        <div className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-[#E6DDD0] bg-[#FAF7F2] px-4 pb-8 pt-4 shadow-xl sm:px-6 lg:hidden">
           <p className="text-[11px] font-medium text-[#64748B]">
             Trusted by Global Travelers Since 2016 · Bhuj, Gujarat
           </p>

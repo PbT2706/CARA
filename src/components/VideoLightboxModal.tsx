@@ -82,6 +82,8 @@ export function VideoLightboxModal({
             src={activeScene.image}
             alt={activeScene.caption}
             referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
             className={`h-full w-full object-cover transition-transform duration-[4500ms] ease-linear ${
               isPlaying ? 'scale-105' : 'scale-100'
             }`}
