@@ -30,7 +30,7 @@ const TIMELINE = [
     year: 'Today',
     title: 'Curated Domestic & Global Destinations',
     detail:
-      'Crafting bespoke Indian homecomings and international luxury holidays backed by 24/7 WhatsApp concierge care across every time zone.',
+      'Crafting bespoke Indian homecomings and international luxury holidays backed by personal WhatsApp support from our Bhuj team.',
   },
 ];
 

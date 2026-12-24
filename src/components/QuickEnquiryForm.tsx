@@ -101,7 +101,7 @@ export function QuickEnquiryForm({
 
       setSubmittedRef(data.referenceId || 'CARA-CONFIRMED');
     } catch {
-      setError('Connection issue while sending your enquiry. You can reach us instantly on WhatsApp below.');
+      setError('Connection issue while sending your enquiry. You can reach us on WhatsApp below.');
     } finally {
       setSubmitting(false);
     }
@@ -120,8 +120,8 @@ export function QuickEnquiryForm({
           Thank You, {fullName}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#475569]">
-          Our Bhuj travel specialists have received your custom holiday request and will prepare a
-          thoughtful itinerary response within 4 business hours.
+          Our Bhuj travel specialists have received your custom holiday request and will get in
+          touch with you.
         </p>
 
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">

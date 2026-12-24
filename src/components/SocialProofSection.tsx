@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Star, Play, X, ArrowRight, ZoomIn } from 'lucide-react';
+import { Star, Play, X, ArrowRight, ExternalLink, ZoomIn } from 'lucide-react';
 import {
-  CUSTOMER_TESTIMONIALS,
+  GOOGLE_LISTING_URL,
   INTERNATIONAL_EXPERIENCE_PILLARS,
   PHOTO_GALLERY_ITEMS,
   VIDEO_REELS,
@@ -12,6 +12,7 @@ import { GENERATED_IMAGES } from '../data/destinations';
 import { useGoogleReviews } from '../hooks/useGoogleReviews';
 import { Reveal } from './Reveal';
 import { CountUp } from './CountUp';
+import { ReviewText } from './ReviewText';
 
 interface SocialProofSectionProps {
   onOpenVideo: (reel: VideoReelItem) => void;
@@ -45,7 +46,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
               Trusted by Global Families &amp; Overseas Travelers
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:mt-3 sm:text-base">
-              Read verified Google reviews, swipe through real holiday moments, watch short customer
+              Read our Google reviews, swipe through real holiday moments, watch short customer
               reels, and see how we design effortless India and international trips for families
               flying in from abroad.
             </p>
@@ -82,7 +83,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
           </div>
         </Reveal>
 
-        {/* TAB 1: GOOGLE REVIEWS + CUSTOMER TESTIMONIALS */}
+        {/* TAB 1: GOOGLE REVIEWS */}
         {activeTab === 'reviews' && (
           <div className="mt-8 space-y-10 sm:mt-10 sm:space-y-12">
             {/* Live-Style Google Rating Summary Bar */}
@@ -122,23 +123,34 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                     </div>
                   </div>
                   <p className="text-xs leading-snug text-[#475569]">
-                    Google Verified Rating · {googleReviews.totalReviews} reviews across
-                    UK, USA, Australia, Canada, Italy &amp; Africa
+                    Google rating · {googleReviews.totalReviews} reviews
                   </p>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setActiveTab('videos')}
-                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#122334]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#122334] transition-colors hover:border-[#C59B43] sm:w-auto sm:rounded whitespace-nowrap"
-              >
-                <Play className="h-3.5 w-3.5 text-[#B85D3B]" />
-                <span>Watch Customer Video Stories</span>
-              </button>
+              <div className="flex flex-col gap-2.5 sm:shrink-0 lg:flex-row">
+                <a
+                  href={GOOGLE_LISTING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#122334] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1B334B] sm:w-auto sm:rounded whitespace-nowrap"
+                >
+                  <span>Read All {googleReviews.totalReviews} Reviews on Google</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D8B465]" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('videos')}
+                  className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#122334]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#122334] transition-colors hover:border-[#C59B43] sm:w-auto sm:rounded whitespace-nowrap"
+                >
+                  <Play className="h-3.5 w-3.5 text-[#B85D3B]" />
+                  <span>Watch Customer Video Stories</span>
+                </button>
+              </div>
             </div>
 
-            {/* Horizontal Snap Carousel on Mobile -> 3-Col Grid on Desktop */}
+            {/* Review cards: only rendered when there are real reviews to show */}
+            {googleReviews.reviews.length > 0 && (
             <div>
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-editorial text-xl font-semibold text-[#122334]">
@@ -148,7 +160,11 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                   Swipe to read →
                 </span>
               </div>
-              <div className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+              <div
+                className={`no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 ${
+                  googleReviews.reviews.length > 2 ? 'lg:grid-cols-3' : ''
+                }`}
+              >
                 {googleReviews.reviews.map((review) => (
                   <article
                     key={review.id}
@@ -164,7 +180,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                         <span className="text-xs text-[#64748B]">{review.dateLabel}</span>
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-[#334155]">“{review.text}”</p>
+                      <ReviewText text={review.text} />
                     </div>
 
                     <div className="mt-4 border-t border-[#E6DDD0] pt-3">
@@ -182,53 +198,7 @@ export function SocialProofSection({ onOpenVideo, onOpenEnquiry }: SocialProofSe
                 ))}
               </div>
             </div>
-
-            {/* Written NRI & Global Testimonials — Horizontal Snap on Mobile, Grid on Desktop */}
-            <div className="border-t border-[#E6DDD0] pt-8 sm:pt-10">
-              <div className="flex items-end justify-between gap-2">
-                <div>
-                  <h3 className="font-editorial text-xl font-semibold text-[#122334] sm:text-2xl">
-                    Global Family &amp; Traveler Testimonials
-                  </h3>
-                  <p className="mt-1 text-xs text-[#475569] sm:text-sm">
-                    Stories from multi-generational NRI families and international couples.
-                  </p>
-                </div>
-                <span className="shrink-0 text-[11px] font-medium text-[#64748B] md:hidden">
-                  Swipe →
-                </span>
-              </div>
-
-              <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-6 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-                {CUSTOMER_TESTIMONIALS.map((story) => (
-                  <article
-                    key={story.id}
-                    className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 md:w-auto md:max-w-none md:rounded-lg md:p-6"
-                  >
-                    <div>
-                      <p className="text-xs font-medium text-[#B85D3B]">
-                        {story.category} · {story.origin}
-                      </p>
-                      <h4 className="mt-1.5 font-editorial text-lg font-semibold text-[#122334] sm:text-xl">
-                        {story.familyName} — {story.origin}
-                      </h4>
-                      <p className="mt-1 text-xs font-medium text-[#64748B]">
-                        {story.tripTitle} · {story.groupSummary}
-                      </p>
-
-                      <p className="mt-3.5 text-sm leading-relaxed text-[#334155]">
-                        “{story.quote}”
-                      </p>
-                    </div>
-
-                    <p className="mt-4 border-t border-[#E6DDD0] pt-3 text-xs font-medium text-[#122334]">
-                      Journey delivered:{' '}
-                      <span className="font-normal text-[#475569]">{story.outcome}</span>
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
+            )}
           </div>
         )}
 

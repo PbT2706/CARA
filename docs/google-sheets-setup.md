@@ -89,7 +89,7 @@ error is logged server-side.
 
 ## 5. Live Google reviews (optional)
 
-The homepage rating + "Recent Google Customer Reviews" use curated fallback data
+The homepage rating uses the figures saved in `src/data/socialProof.ts`, and review cards stay hidden,
 until you provide Places API credentials, then switch to live data automatically
 (cached 6h). To go live:
 
@@ -104,7 +104,7 @@ until you provide Places API credentials, then switch to live data automatically
 
 The Places API returns up to 5 reviews; the average rating and total count are
 always live. If the key/Place ID is missing or the call fails, the UI falls back
-to the curated reviews in `src/data/socialProof.ts` with no visible error.
+to the saved rating in `src/data/socialProof.ts` and a link to the Google listing.
 
 ---
 
@@ -119,7 +119,6 @@ No analytics are wired yet. Recommended, in order of effort:
    - `onOpenEnquiry` (Header/Hero/Packages) → `generate_lead` intent
    - Enquiry submit success in `QuickEnquiryForm` → `enquiry_submitted`
    - WhatsApp link clicks (`buildWhatsAppUrl`) → `whatsapp_click`
-   - AI concierge open → `ai_concierge_open`
 
    A tiny `src/utils/analytics.ts` wrapper keeps `gtag` calls in one place:
    ```ts
@@ -140,5 +139,5 @@ code changes. More setup overhead; overkill for a single-page site today.
 
 **Recommendation:** GA4 (conversion reporting + Google Ads linkage) or Plausible
 (privacy + simplicity). Either way, the handful of conversion events above —
-enquiry submit, WhatsApp click, AI concierge open, sample-PDF download — are what
+enquiry submit, WhatsApp click, sample-PDF download — are what
 actually tell the agency which destinations and CTAs drive bookings.

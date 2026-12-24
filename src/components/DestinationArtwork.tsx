@@ -5,6 +5,8 @@ interface DestinationArtworkProps {
   title: string;
   subtitle?: string;
   image?: string;
+  imageSrcSet?: string;
+  imageAlt?: string;
   motif: CardArtMotif;
   palette: [string, string, string];
   className?: string;
@@ -14,6 +16,8 @@ export function DestinationArtwork({
   title,
   subtitle,
   image,
+  imageSrcSet,
+  imageAlt,
   motif,
   palette,
   className = 'aspect-[4/3]',
@@ -30,16 +34,14 @@ export function DestinationArtwork({
       <div className={`relative overflow-hidden bg-[#122334] ${className}`}>
         <img
           src={image}
-          alt={title}
+          srcSet={imageSrcSet}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          alt={imageAlt ?? title}
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C1824]/60 via-transparent to-transparent"
         />
       </div>
     );

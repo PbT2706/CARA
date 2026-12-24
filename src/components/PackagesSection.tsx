@@ -96,6 +96,8 @@ export function PackagesSection({
                     title={pkg.name}
                     subtitle={pkg.locationLabel}
                     image={pkg.featuredImage}
+                    imageSrcSet={pkg.featuredImageSrcSet}
+                    imageAlt={pkg.featuredImageAlt}
                     motif={pkg.artMotif}
                     palette={pkg.palette}
                     className="aspect-[16/10]"

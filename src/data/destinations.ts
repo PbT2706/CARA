@@ -4,14 +4,7 @@ import heroKeralaBackwatersImg from '../assets/images/hero_kerala_backwaters_179
 import heroInternationalEscapeImg from '../assets/images/hero_international_escape_1795932138181.jpg';
 import spotlightRannTentCityImg from '../assets/images/spotlight_rann_tent_city_1795932139765.jpg';
 import travelersHeritageFamilyImg from '../assets/images/travelers_heritage_family_1795932141211.jpg';
-import expCharDhamImg from '../assets/images/exp_char_dham_1797072920853.jpg';
-import expJyotirlingaImg from '../assets/images/exp_jyotirlinga_1797072922127.jpg';
-import destHimalayasValleysImg from '../assets/images/dest_himalayas_valleys_1797075126995.jpg';
-import destTropicalIslandsImg from '../assets/images/dest_tropical_islands_1797075127091.jpg';
-import destAsiaSkylineImg from '../assets/images/dest_asia_skyline_1797075128465.jpg';
-import destDubaiMiddleEastImg from '../assets/images/dest_dubai_middle_east_1797075128158.jpg';
-import destAfricaSafariImg from '../assets/images/dest_africa_safari_1797075129978.jpg';
-import destAustraliaNzImg from '../assets/images/dest_australia_nz_1797075129377.jpg';
+import { DESTINATION_PHOTOS, destinationImage } from './destinationPhotos';
 
 export type PackageRegion =
   | 'domestic'
@@ -122,6 +115,8 @@ export interface HolidayPackage {
   bestSeason: string;
   pacingNote: string;
   featuredImage?: string;
+  featuredImageSrcSet?: string;
+  featuredImageAlt?: string;
   artMotif: CardArtMotif;
   palette: [string, string, string];
   highlights: string[];
@@ -136,14 +131,6 @@ export const GENERATED_IMAGES = {
   internationalEscape: heroInternationalEscapeImg,
   rannTentCity: spotlightRannTentCityImg,
   familyHeritage: travelersHeritageFamilyImg,
-  himalayanTemple: expCharDhamImg,
-  sacredTemple: expJyotirlingaImg,
-  himalayasValleys: destHimalayasValleysImg,
-  tropicalIslands: destTropicalIslandsImg,
-  asiaSkyline: destAsiaSkylineImg,
-  dubaiMiddleEast: destDubaiMiddleEastImg,
-  africaSafari: destAfricaSafariImg,
-  australiaNz: destAustraliaNzImg,
 } as const;
 
 export const TRAVEL_THEMES: TravelTheme[] = [
@@ -208,7 +195,6 @@ export const DOMESTIC_PACKAGES: HolidayPackage[] = [
     themes: ['Luxury', 'Family', 'Honeymoon', 'Senior Citizen', 'Private'],
     bestSeason: 'September – March',
     pacingNote: 'Restorative pace ideal for seniors, couples, and multi-gen families.',
-    featuredImage: GENERATED_IMAGES.keralaBackwaters,
     artMotif: 'backwaters',
     palette: ['#15322C', '#C59B43', '#2F5D50'],
     highlights: [
@@ -248,7 +234,6 @@ export const DOMESTIC_PACKAGES: HolidayPackage[] = [
     themes: ['Luxury', 'Family', 'Honeymoon', 'Private', "Women's Special"],
     bestSeason: 'October – March',
     pacingNote: 'Unhurried two-night palace stays to avoid constant packing.',
-    featuredImage: GENERATED_IMAGES.rajasthanPalace,
     artMotif: 'palace',
     palette: ['#182B3E', '#B85D3B', '#D4A853'],
     highlights: [
@@ -261,7 +246,7 @@ export const DOMESTIC_PACKAGES: HolidayPackage[] = [
       '4-star/5-star heritage palace properties with breakfast',
       'Private chauffeured Innova Hycross or Force Urbania throughout',
       'Dedicated licensed English-speaking heritage guides',
-      '24/7 WhatsApp concierge support across international time zones',
+      'Personal WhatsApp support from our Bhuj travel desk',
     ],
     itinerary: [
       { day: 1, title: 'Arrive in Jaipur — The Pink City', details: 'Chauffeured pickup and check-in to a heritage courtyard hotel. Evening stroll through illuminated bazaars.' },
@@ -289,7 +274,6 @@ export const DOMESTIC_PACKAGES: HolidayPackage[] = [
     themes: ['Luxury', 'Family', 'Senior Citizen', 'Pilgrimage', 'Private', "Women's Special"],
     bestSeason: 'November – February',
     pacingNote: 'Gentle drives in Force Urbania with our own Bhuj-based on-ground hosts.',
-    featuredImage: GENERATED_IMAGES.rannKutch,
     artMotif: 'desert',
     palette: ['#122334', '#C59B43', '#B85D3B'],
     highlights: [
@@ -880,7 +864,7 @@ export const ASIA_PACKAGES: HolidayPackage[] = [
     inclusions: [
       '4-star/5-star resorts with daily breakfast',
       'Private airport & inter-hotel transfers (no shared coach waits)',
-      'Island excursions & 24/7 WhatsApp trip concierge',
+      'Island excursions & WhatsApp support from our Bhuj travel desk',
     ],
     itinerary: [
       { day: 1, title: 'Arrive Bangkok — Transfer to Pattaya', details: 'Private VIP pickup to Pattaya beachfront resort; evening Alcazar cultural show.' },
@@ -1307,7 +1291,6 @@ export const ASIA_PACKAGES: HolidayPackage[] = [
     themes: ['Honeymoon', 'Luxury', 'Family', 'Private'],
     bestSeason: 'November – April',
     pacingNote: 'All-inclusive meal plans with verified Indian & vegetarian chef kitchens.',
-    featuredImage: GENERATED_IMAGES.internationalEscape,
     artMotif: 'island',
     palette: ['#0E2C3E', '#2A858E', '#D8B465'],
     highlights: [
@@ -2076,88 +2059,13 @@ export const AUSTRALIA_NZ_PACKAGES: HolidayPackage[] = [
   },
 ];
 
-const DESTINATION_IMAGE_MAP: Record<string, string> = {
-  // Domestic India
-  'himachal-pradesh': GENERATED_IMAGES.himalayasValleys,
-  kerala: GENERATED_IMAGES.keralaBackwaters,
-  rajasthan: GENERATED_IMAGES.rajasthanPalace,
-  gujarat: GENERATED_IMAGES.rannKutch,
-  'sikkim-darjeeling': GENERATED_IMAGES.himalayasValleys,
-  'north-east-india': GENERATED_IMAGES.himalayasValleys,
-  uttarakhand: GENERATED_IMAGES.himalayanTemple,
-  'andaman-islands': GENERATED_IMAGES.tropicalIslands,
-  lakshadweep: GENERATED_IMAGES.internationalEscape,
-  maharashtra: GENERATED_IMAGES.rajasthanPalace,
-  goa: GENERATED_IMAGES.tropicalIslands,
-  karnataka: GENERATED_IMAGES.keralaBackwaters,
-  'tamil-nadu': GENERATED_IMAGES.sacredTemple,
-  'andhra-pradesh': GENERATED_IMAGES.sacredTemple,
-  'madhya-pradesh': GENERATED_IMAGES.sacredTemple,
-  'uttar-pradesh': GENERATED_IMAGES.rajasthanPalace,
-  odisha: GENERATED_IMAGES.sacredTemple,
-  chhattisgarh: GENERATED_IMAGES.himalayasValleys,
-  'west-bengal': GENERATED_IMAGES.himalayasValleys,
-
-  // Asia & South East Asia
-  thailand: GENERATED_IMAGES.tropicalIslands,
-  singapore: GENERATED_IMAGES.asiaSkyline,
-  malaysia: GENERATED_IMAGES.asiaSkyline,
-  'singapore-malaysia': GENERATED_IMAGES.asiaSkyline,
-  'bali-indonesia': GENERATED_IMAGES.tropicalIslands,
-  vietnam: GENERATED_IMAGES.tropicalIslands,
-  cambodia: GENERATED_IMAGES.sacredTemple,
-  laos: GENERATED_IMAGES.himalayasValleys,
-  philippines: GENERATED_IMAGES.tropicalIslands,
-  'sri-lanka': GENERATED_IMAGES.keralaBackwaters,
-  nepal: GENERATED_IMAGES.himalayasValleys,
-  bhutan: GENERATED_IMAGES.himalayanTemple,
-  maldives: GENERATED_IMAGES.internationalEscape,
-  'hong-kong-macau': GENERATED_IMAGES.asiaSkyline,
-  japan: GENERATED_IMAGES.asiaSkyline,
-  'south-korea': GENERATED_IMAGES.asiaSkyline,
-
-  // Middle East
-  'dubai-uae': GENERATED_IMAGES.dubaiMiddleEast,
-  'abu-dhabi-uae': GENERATED_IMAGES.dubaiMiddleEast,
-  'dubai-abu-dhabi': GENERATED_IMAGES.dubaiMiddleEast,
-  oman: GENERATED_IMAGES.rannTentCity,
-  jordan: GENERATED_IMAGES.rannKutch,
-
-  // Africa
-  mauritius: GENERATED_IMAGES.internationalEscape,
-  seychelles: GENERATED_IMAGES.tropicalIslands,
-  'south-africa': GENERATED_IMAGES.africaSafari,
-  kenya: GENERATED_IMAGES.africaSafari,
-  'tanzania-zanzibar': GENERATED_IMAGES.africaSafari,
-  egypt: GENERATED_IMAGES.rannTentCity,
-  morocco: GENERATED_IMAGES.rajasthanPalace,
-  zanzibar: GENERATED_IMAGES.tropicalIslands,
-
-  // Australia & New Zealand
-  australia: GENERATED_IMAGES.australiaNz,
-  'new-zealand': GENERATED_IMAGES.australiaNz,
-  'australia-new-zealand': GENERATED_IMAGES.australiaNz,
-  fiji: GENERATED_IMAGES.internationalEscape,
-};
-
-const MOTIF_FALLBACK_IMAGE: Record<CardArtMotif, string> = {
-  desert: GENERATED_IMAGES.rannKutch,
-  palace: GENERATED_IMAGES.rajasthanPalace,
-  backwaters: GENERATED_IMAGES.keralaBackwaters,
-  mountains: GENERATED_IMAGES.himalayasValleys,
-  coast: GENERATED_IMAGES.tropicalIslands,
-  temple: GENERATED_IMAGES.sacredTemple,
-  island: GENERATED_IMAGES.internationalEscape,
-  skyline: GENERATED_IMAGES.asiaSkyline,
-  safari: GENERATED_IMAGES.africaSafari,
-  heritage: GENERATED_IMAGES.rajasthanPalace,
-};
-
+// A package without a photo falls back to the drawn artwork in DestinationArtwork.
 function hydratePackageImages(list: HolidayPackage[]): HolidayPackage[] {
   for (const pkg of list) {
-    if (!pkg.featuredImage) {
-      pkg.featuredImage = DESTINATION_IMAGE_MAP[pkg.id] ?? MOTIF_FALLBACK_IMAGE[pkg.artMotif];
-    }
+    const { src, srcSet } = destinationImage(pkg.id);
+    pkg.featuredImage = src;
+    pkg.featuredImageSrcSet = srcSet;
+    pkg.featuredImageAlt = DESTINATION_PHOTOS[pkg.id]?.alt;
   }
   return list;
 }

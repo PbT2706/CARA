@@ -35,7 +35,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: '2. How We Use Your Data',
         body: [
-          'Your personal data is used strictly to prepare customised itineraries, reserve hotels, flights, private vehicles (such as Force Urbania or Tempo Traveller), obtain statutory permits (including White Rann & Inner Line Permits), and provide 24/7 on-trip WhatsApp concierge assistance.',
+          'Your personal data is used strictly to prepare customised itineraries, reserve hotels, flights, private vehicles (such as Force Urbania or Tempo Traveller), obtain statutory permits (including White Rann & Inner Line Permits), and provide on-trip WhatsApp assistance.',
           'We never sell, rent, or trade traveler data to third-party marketing lists.',
         ],
       },

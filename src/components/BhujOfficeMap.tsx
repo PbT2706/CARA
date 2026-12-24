@@ -8,10 +8,12 @@ import {
   useAdvancedMarkerRef,
 } from '@vis.gl/react-google-maps';
 import { MapPin, ExternalLink } from 'lucide-react';
+import { OFFICE_ADDRESS, OFFICE_MAPS_URL } from '../utils/whatsapp';
 
+// Prince Residency on the Bhuj-Mirzapar road (OpenStreetMap); the office is in front of it.
 const BHUJ_OFFICE_COORDS = {
-  lat: 23.2420,
-  lng: 69.6669,
+  lat: 23.23314,
+  lng: 69.64731,
 };
 
 function OfficeMarkerWithInfo() {
@@ -45,13 +47,13 @@ function OfficeMarkerWithInfo() {
               Cara Tours &amp; Travels
             </p>
             <p className="mt-0.5 text-xs text-[#475569]">
-              Station Road, Bhuj, Kutch, Gujarat 370001, India
+              {OFFICE_ADDRESS}
             </p>
             <p className="mt-1 text-[11px] font-medium text-[#B85D3B]">
               Established 2016 · Kutch &amp; Global Travel Desk
             </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Bhuj,+Kutch,+Gujarat,+India"
+              href={OFFICE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#122334] underline hover:text-[#B85D3B]"
@@ -74,18 +76,18 @@ export function BhujOfficeMap() {
       <div className="flex h-[280px] w-full flex-col items-center justify-center rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-6 text-center sm:h-[340px] sm:rounded-lg">
         <MapPin className="h-8 w-8 text-[#B85D3B]" aria-hidden="true" />
         <p className="mt-3 font-editorial text-lg font-semibold text-[#122334]">
-          Bhuj, Kutch, Gujarat, India
+          Visit our Bhuj office
         </p>
         <p className="mt-1 max-w-xs text-xs text-[#475569]">
-          Station Road, Bhuj 370001 — Heart of Kutch &amp; gateway to the White Rann.
+          {OFFICE_ADDRESS}
         </p>
         <a
-          href="https://www.google.com/maps/search/?api=1&query=Bhuj,+Kutch,+Gujarat,+India"
+          href={OFFICE_MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#122334]/25 bg-white px-4 py-2 text-xs font-semibold text-[#122334] hover:border-[#C59B43] sm:rounded"
         >
-          <span>View Bhuj on Google Maps</span>
+          <span>Open in Google Maps</span>
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
@@ -98,7 +100,7 @@ export function BhujOfficeMap() {
         <GoogleMap
           mapId="DEMO_MAP_ID"
           defaultCenter={BHUJ_OFFICE_COORDS}
-          defaultZoom={13}
+          defaultZoom={15}
           gestureHandling="cooperative"
           internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
           className="h-full w-full"

@@ -53,7 +53,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       {
         id: 'fixed-departure',
         title: 'Fixed Departure Tours',
-        description: 'Curated small-group seasonal departures with guaranteed accommodation, experienced tour managers, and transparent pricing.',
+        description: 'Curated small-group seasonal departures with accommodation, experienced tour managers, and transparent pricing.',
       },
     ],
   },

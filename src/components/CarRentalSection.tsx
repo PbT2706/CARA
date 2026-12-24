@@ -249,7 +249,7 @@ export function CarRentalSection({ onOpenEnquiry }: CarRentalSectionProps) {
               <p className="mt-1.5 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base">
                 Clean, sanitised air-conditioned interiors · Experienced, English- and
                 Hindi-speaking chauffeurs · Punctual Bhuj &amp; Ahmedabad airport pickups ·
-                Dedicated 24/7 WhatsApp support from our Bhuj travel desk.
+                Dedicated WhatsApp support from our Bhuj travel desk.
               </p>
             </div>
             <div className="flex flex-col gap-2.5 sm:flex-row lg:col-span-4 lg:justify-end">

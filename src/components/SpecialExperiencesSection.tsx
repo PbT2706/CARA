@@ -2,10 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Compass, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { Reveal } from './Reveal';
-import rannUtsavImg from '../assets/images/spotlight_rann_tent_city_1795932139765.jpg';
-import cordeliaCruiseImg from '../assets/images/exp_cordelia_cruise_1797072920465.jpg';
-import charDhamImg from '../assets/images/exp_char_dham_1797072920853.jpg';
-import jyotirlingaImg from '../assets/images/exp_jyotirlinga_1797072922127.jpg';
+import { EXPERIENCE_PHOTOS, experienceImage } from '../data/destinationPhotos';
 
 interface SpecialExperiencesSectionProps {
   onOpenEnquiry: (prefillDestination?: string) => void;
@@ -18,8 +15,6 @@ interface SpecialExperience {
   duration: string;
   categoryLabel: string;
   description: string;
-  image: string;
-  imageAlt: string;
   whatsappText: string;
 }
 
@@ -32,9 +27,6 @@ const SPECIAL_EXPERIENCES: SpecialExperience[] = [
     categoryLabel: 'Desert Festival & Heritage',
     description:
       'Experience the magical White Desert, luxury tent accommodation, cultural performances and traditional Gujarati hospitality.',
-    image: rannUtsavImg,
-    imageAlt:
-      'Luxury Kutchi Tent City suites glowing warmly with lanterns under the White Desert twilight sky',
     whatsappText:
       'Hello Cara Tours & Travels, I would like to enquire about Rann Utsav – Kutch (2–5 Nights) luxury tent accommodation and itinerary.',
   },
@@ -46,9 +38,6 @@ const SPECIAL_EXPERIENCES: SpecialExperience[] = [
     categoryLabel: 'Luxury Ocean Voyage',
     description:
       'Enjoy a memorable cruise holiday with ocean views, onboard entertainment, dining and exciting destinations.',
-    image: cordeliaCruiseImg,
-    imageAlt:
-      'Modern white luxury cruise liner sailing across calm turquoise ocean waters at golden hour',
     whatsappText:
       'Hello Cara Tours & Travels, I would like to enquire about Cordelia Cruises (3–7 Nights) sailings and cabin options.',
   },
@@ -60,9 +49,6 @@ const SPECIAL_EXPERIENCES: SpecialExperience[] = [
     categoryLabel: 'Himalayan Pilgrimage',
     description:
       'Embark on a spiritually enriching journey through the sacred Himalayan pilgrimage destinations.',
-    image: charDhamImg,
-    imageAlt:
-      'Ancient carved stone Himalayan temple nestled beneath sunlit snow-capped peaks in Uttarakhand',
     whatsappText:
       'Hello Cara Tours & Travels, I would like to enquire about planning a comfortable Char Dham Yatra (10–12+ Nights).',
   },
@@ -74,18 +60,16 @@ const SPECIAL_EXPERIENCES: SpecialExperience[] = [
     categoryLabel: 'Sacred Temple Circuit',
     description:
       "Experience a divine pilgrimage covering India's twelve sacred Jyotirlinga temples.",
-    image: jyotirlingaImg,
-    imageAlt:
-      'Grand carved sandstone Shiva temple courtyard illuminated by warm golden evening oil lamps',
     whatsappText:
       'Hello Cara Tours & Travels, I would like to enquire about a customised 12 Jyotirlinga Tour across India.',
   },
 ];
 
-function ExperienceCardImage({ src, alt, title }: { src: string; alt: string; title: string }) {
+function ExperienceCardImage({ id, title }: { id: string; title: string }) {
   const [failed, setFailed] = useState(false);
+  const { src, srcSet } = experienceImage(id);
 
-  if (failed) {
+  if (!src || failed) {
     return (
       <div className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-[#122334] via-[#1B334B] to-[#274664] p-6 text-center text-[#FAF7F2]">
         <Compass className="h-9 w-9 text-[#D8B465]" aria-hidden="true" />
@@ -99,16 +83,14 @@ function ExperienceCardImage({ src, alt, title }: { src: string; alt: string; ti
     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#122334]">
       <img
         src={src}
-        alt={alt}
+        srcSet={srcSet}
+        sizes="(min-width: 1280px) 612px, (min-width: 768px) 50vw, 100vw"
+        alt={EXPERIENCE_PHOTOS[id]?.alt ?? title}
         referrerPolicy="no-referrer"
         loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}
         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0C1824]/60 via-[#0C1824]/15 to-transparent"
       />
     </div>
   );
@@ -156,11 +138,7 @@ export function SpecialExperiencesSection({ onOpenEnquiry }: SpecialExperiencesS
               key={experience.id}
               className="group flex flex-col overflow-hidden rounded-xl border border-[#E6DDD0] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B43] hover:shadow-xl hover:shadow-[#122334]/10 sm:rounded-lg"
             >
-              <ExperienceCardImage
-                src={experience.image}
-                alt={experience.imageAlt}
-                title={experience.title}
-              />
+              <ExperienceCardImage id={experience.id} title={experience.title} />
 
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#64748B]">

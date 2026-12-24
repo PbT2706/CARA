@@ -1,7 +1,13 @@
 import { useEffect } from 'react';
 import { X, Printer, Download, Check, ArrowRight, MessageCircle } from 'lucide-react';
 import { HolidayPackage, REGION_META_MAP } from '../data/destinations';
-import { buildWhatsAppUrl, OFFICE_EMAIL, OFFICE_PHONE_DISPLAY } from '../utils/whatsapp';
+import {
+  buildWhatsAppUrl,
+  OFFICE_ADDRESS,
+  OFFICE_EMAIL,
+  OFFICE_PHONE_DISPLAY,
+  WHATSAPP_NUMBERS,
+} from '../utils/whatsapp';
 
 interface ItineraryModalProps {
   pkg: HolidayPackage | null;
@@ -40,7 +46,8 @@ function buildPrintableHtmlDocument(pkg: HolidayPackage): string {
         <div style="font-size:12px;color:#B85D3B;margin-top:2px;">Crafting Extraordinary Journeys · Est. 2016 in Bhuj, Kutch, Gujarat</div>
       </div>
       <div style="text-align:right;font-size:12px;color:#475569;">
-        <div>WhatsApp: ${OFFICE_PHONE_DISPLAY}</div>
+        <div>WhatsApp: ${WHATSAPP_NUMBERS[0]}</div>
+        <div>Phone: ${OFFICE_PHONE_DISPLAY}</div>
         <div>Email: ${OFFICE_EMAIL}</div>
       </div>
     </div>
@@ -66,7 +73,7 @@ function buildPrintableHtmlDocument(pkg: HolidayPackage): string {
     <ul style="padding-left:18px;margin:0 0 24px;">${inclusionsHtml}</ul>
 
     <div style="border-top:1px solid #E6DDD0;padding-top:16px;font-size:11px;color:#64748B;">
-      This is a 100% customisable sample itinerary prepared by Cara Tours &amp; Travels, Station Road, Bhuj, Kutch, Gujarat, India. Final hotel categories, vehicle class (Innova Hycross / Force Urbania), and dietary requests are tailored to your group.
+      This is a 100% customisable sample itinerary prepared by Cara Tours &amp; Travels, ${OFFICE_ADDRESS}. Final hotel categories, vehicle class (Innova Hycross / Force Urbania), and dietary requests are tailored to your group.
     </div>
   </div>
 </body>
@@ -203,7 +210,8 @@ export function ItineraryModal({
               </p>
             </div>
             <div className="text-xs text-[#475569] sm:text-right">
-              <p className="tabular-nums">WhatsApp: {OFFICE_PHONE_DISPLAY}</p>
+              <p className="tabular-nums">WhatsApp: {WHATSAPP_NUMBERS[0]}</p>
+              <p className="tabular-nums">Phone: {OFFICE_PHONE_DISPLAY}</p>
               <p>{OFFICE_EMAIL}</p>
             </div>
           </div>

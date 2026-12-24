@@ -8,19 +8,23 @@ import {
   FACEBOOK_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  OFFICE_ADDRESS,
   OFFICE_EMAIL,
   OFFICE_PHONE_DISPLAY,
+  WHATSAPP_NUMBERS,
 } from '../utils/whatsapp';
 import { PackageRegion } from '../data/destinations';
 
 interface FooterProps {
   onOpenLegal: (key: LegalDocKey) => void;
+  onOpenPhotoCredits: () => void;
   onNavigateRegion: (region: PackageRegion) => void;
   onOpenEnquiry: (prefillDestination?: string) => void;
 }
 
 export function Footer({
   onOpenLegal,
+  onOpenPhotoCredits,
   onNavigateRegion,
   onOpenEnquiry,
 }: FooterProps) {
@@ -310,10 +314,10 @@ export function Footer({
                 ))}
               </ul>
               <div className="mt-5 border-t border-[#FAF7F2]/10 pt-4 text-xs text-[#FAF7F2]/65">
-                <p>Bhuj, Kutch, Gujarat, India</p>
-                <p className="mt-0.5 tabular-nums">
-                  {OFFICE_PHONE_DISPLAY} · {OFFICE_EMAIL}
-                </p>
+                <p className="leading-relaxed">{OFFICE_ADDRESS}</p>
+                <p className="mt-1.5 tabular-nums">Phone: {OFFICE_PHONE_DISPLAY}</p>
+                <p className="mt-0.5 tabular-nums">WhatsApp: {WHATSAPP_NUMBERS[0]}</p>
+                <p className="mt-0.5">{OFFICE_EMAIL}</p>
               </div>
             </div>
           </div>
@@ -321,7 +325,14 @@ export function Footer({
           <div className="mt-10 flex flex-col gap-2 border-t border-[#FAF7F2]/15 pt-6 text-xs text-[#FAF7F2]/60 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {new Date().getFullYear()} Cara Tours &amp; Travels, Bhuj (Kutch, Gujarat). All
-              rights reserved.
+              rights reserved.{' '}
+              <button
+                type="button"
+                onClick={onOpenPhotoCredits}
+                className="cursor-pointer py-1 underline underline-offset-2 transition-colors hover:text-[#D8B465]"
+              >
+                Photo credits
+              </button>
             </p>
             <p>
               Instagram: @{INSTAGRAM_HANDLE} · Facebook: {FACEBOOK_NAME}

@@ -16,7 +16,8 @@ import { ItineraryModal } from './components/ItineraryModal';
 import { EnquiryModal } from './components/EnquiryModal';
 import { VideoLightboxModal } from './components/VideoLightboxModal';
 import { LegalModal } from './components/LegalModal';
-import { AiAssistantWidget } from './components/AiAssistantWidget';
+import { PhotoCreditsModal } from './components/PhotoCreditsModal';
+import { QuickActions } from './components/QuickActions';
 
 export default function App() {
   const [activeRegion, setActiveRegion] = useState<PackageRegion>('domestic');
@@ -26,6 +27,7 @@ export default function App() {
   const [autoPrintItinerary, setAutoPrintItinerary] = useState(false);
   const [activeVideoReel, setActiveVideoReel] = useState<VideoReelItem | null>(null);
   const [activeLegalKey, setActiveLegalKey] = useState<LegalDocKey | null>(null);
+  const [photoCreditsOpen, setPhotoCreditsOpen] = useState(false);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
   // Listen for Google Maps Platform Demo Key quota warning event
@@ -106,6 +108,7 @@ export default function App() {
 
       <Footer
         onOpenLegal={(key) => setActiveLegalKey(key)}
+        onOpenPhotoCredits={() => setPhotoCreditsOpen(true)}
         onNavigateRegion={handleNavigateRegion}
         onOpenEnquiry={handleOpenEnquiry}
       />
@@ -139,8 +142,10 @@ export default function App() {
         onClose={() => setActiveLegalKey(null)}
       />
 
-      {/* Floating AI Travel Concierge & WhatsApp Quick-Chat */}
-      <AiAssistantWidget onOpenEnquiry={handleOpenEnquiry} />
+      <PhotoCreditsModal open={photoCreditsOpen} onClose={() => setPhotoCreditsOpen(false)} />
+
+      {/* Mobile bottom bar & floating WhatsApp button */}
+      <QuickActions onOpenEnquiry={handleOpenEnquiry} />
     </div>
   );
 }

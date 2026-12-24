@@ -10,17 +10,6 @@ export interface GoogleReview {
   text: string;
 }
 
-export interface TravelerTestimonial {
-  id: string;
-  familyName: string;
-  origin: string;
-  tripTitle: string;
-  groupSummary: string;
-  quote: string;
-  outcome: string;
-  category: 'Family' | 'Senior-Friendly' | 'International Visitor' | 'Luxury Couple';
-}
-
 export interface PhotoGalleryItem {
   id: string;
   title: string;
@@ -48,136 +37,37 @@ export interface VideoReelItem {
   }>;
 }
 
+/** Public Google listing, where visitors can read every review. */
+export const GOOGLE_LISTING_URL = 'https://share.google/ETinZOfoSSgkM7vin';
+
+// Taken from the Google listing on 24 Dec 2026. Update when the count changes.
 export const GOOGLE_RATING_SUMMARY = {
-  score: '4.9',
-  totalReviews: 342,
+  score: '5.0',
+  totalReviews: 69,
   establishedYear: 2016,
   countriesServed: '18+ Countries',
 };
 
+// Only add real reviews here, copied word for word from the Google listing.
+// While this is empty the site shows the rating and a link to Google instead.
 export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
-    id: 'gr-1',
-    author: 'Rajesh & Meena Patel',
-    origin: 'London, UK',
+    id: 'gr-pravin-nardani',
+    author: 'Pravin Nardani',
+    origin: '',
     rating: 5,
-    dateLabel: '2 weeks ago',
-    tripTaken: 'Gujarat, Kutch Rann Utsav & Udaipur (11 Days)',
-    text: 'Planning an India trip from London for my 76-year-old parents felt daunting until we spoke with Cara Tours in Bhuj. They arranged a spotless Force Urbania, ground-floor rooms everywhere, and met us personally at Bhuj airport. Zero stress from start to finish.',
+    dateLabel: '2026',
+    tripTaken: '',
+    text: 'We had a wonderful experience with Cara Tours! Everything was well-organized, smooth, and stress-free from start to finish. The team was attentive, helpful, and made sure all our travel plans went without a hitch. We truly enjoyed the trip and would gladly travel Again and recommend to others .Thanks team Cara 🙏',
   },
   {
-    id: 'gr-2',
-    author: 'Ananya Sharma',
-    origin: 'Melbourne, Australia',
+    id: 'gr-reshma-patel',
+    author: 'Reshma Patel',
+    origin: '',
     rating: 5,
-    dateLabel: '1 month ago',
-    tripTaken: 'Kerala Backwaters & Munnar Family Holiday',
-    text: 'Transparent pricing in AUD with no hidden surprises. Our private houseboat in Alleppey had fresh Jain meals prepared for my grandmother and our chauffeur felt like family. We were checked on daily via WhatsApp.',
-  },
-  {
-    id: 'gr-3',
-    author: 'Marco & Giulia Rossi',
-    origin: 'Milan, Italy',
-    rating: 5,
-    dateLabel: '1 month ago',
-    tripTaken: 'Bespoke Kutch Artisan Trail & Rajasthan Palaces',
-    text: 'As first-time European travelers to Gujarat and Rajasthan, we wanted authentic craft studios rather than tourist traps. Cara Tours opened doors to master Rogan artists in Nirona and serene palace havelis we would never have found alone.',
-  },
-  {
-    id: 'gr-4',
-    author: 'Kiran Desai',
-    origin: 'New Jersey, USA',
-    rating: 5,
-    dateLabel: '2 months ago',
-    tripTaken: '12-Person Multi-Generational Rajasthan & Kutch Tour',
-    text: 'Three generations aged 6 to 78 traveled together effortlessly. The Maharaja Tempo Traveller and Force Urbania handled all our overseas suitcases easily, and our Bhuj coordinator responded at 2 AM EST whenever we had a flight query.',
-  },
-  {
-    id: 'gr-5',
-    author: 'Nisha Mehta',
-    origin: 'Toronto, Canada',
-    rating: 5,
-    dateLabel: '3 months ago',
-    tripTaken: 'Dubai & Maldives Luxury Anniversary Escape',
-    text: 'We booked both our parents’ Kutch heritage visit and our Maldives overwater villa through Cara Tours & Travels. Both itineraries ran like clockwork with genuine warmth.',
-  },
-  {
-    id: 'gr-6',
-    author: 'Devendra Shah',
-    origin: 'Nairobi, Kenya',
-    rating: 5,
-    dateLabel: '3 months ago',
-    tripTaken: 'Chardham Yatra (Senior Citizen Private Package)',
-    text: 'My parents fulfilled their lifelong dream of visiting Chardham safely and comfortably. Helicopter transfers for Kedarnath and gentle acclimatisation stops made every day peaceful.',
-  },
-];
-
-export const CUSTOMER_TESTIMONIALS: TravelerTestimonial[] = [
-  {
-    id: 'tm-1',
-    familyName: 'Patel Family',
-    origin: 'London, UK',
-    tripTitle: 'White Rann Full Moon & Royal Udaipur',
-    groupSummary: '6 Guests · 3 Generations (Ages 9 to 77)',
-    quote:
-      'Every hotel had elevators or courtyard suites ready before we arrived. Having Cara Tours’ own team right in Bhuj meant our Rann Utsav Tent City permits and private sunrise salt-desert visits happened without a single queue.',
-    outcome: '11-day private Force Urbania circuit across Gujarat & Udaipur with zero rushed mornings.',
-    category: 'Family',
-  },
-  {
-    id: 'tm-2',
-    familyName: 'Sharma Family',
-    origin: 'Melbourne, Australia',
-    tripTitle: 'Kerala Houseboats & Munnar Wellness Retreat',
-    groupSummary: '5 Guests · Parents, Grandparents & Teenager',
-    quote:
-      'What sets Cara apart is how thoughtfully they listen before suggesting anything. They redesigned our route twice until drive times stayed under four hours a day so our parents felt refreshed every evening.',
-    outcome: '7-day private Kerala itinerary with tailored vegetarian & Ayurveda hospitality.',
-    category: 'Senior-Friendly',
-  },
-  {
-    id: 'tm-3',
-    familyName: 'Mehta Family',
-    origin: 'Toronto, Canada',
-    tripTitle: 'Kutch Heritage Homecoming & Gir Wildlife',
-    groupSummary: '8 Guests · Extended NRI Family Reunion',
-    quote:
-      'Returning to our ancestral Kutch roots with Canadian-born kids was deeply emotional. Cara Tours balanced village heritage visits with boutique resorts so our teenagers loved every minute as much as our elders.',
-    outcome: 'Custom Bhuj homecoming paired with Dhordo luxury Bhungas and Sasan Gir safari.',
-    category: 'Family',
-  },
-  {
-    id: 'tm-4',
-    familyName: 'Rossi Couple',
-    origin: 'Milan, Italy',
-    tripTitle: 'Gujarat Textiles, Heritage Stepwells & Jaipur',
-    groupSummary: '2 Guests · Private Cultural & Luxury Holiday',
-    quote:
-      'Immaculate chauffeur, English-speaking historians, and warm personal check-ins every evening. India felt effortless, intimate, and deeply authentic.',
-    outcome: '12-day boutique heritage journey from Ahmedabad & Bhuj to Jodhpur and Jaipur.',
-    category: 'International Visitor',
-  },
-  {
-    id: 'tm-5',
-    familyName: 'Desai Group',
-    origin: 'New Jersey, USA',
-    tripTitle: 'Golden Rajasthan Palaces & Dubai Stopover',
-    groupSummary: '10 Guests · Two Families Traveling Together',
-    quote:
-      'Transparent multi-currency invoicing, seamless airport pickups at midnight, and clean luxury vehicles with plenty of luggage room. We have already referred three families from New Jersey.',
-    outcome: '14-day India + Dubai twin-centre holiday coordinated across EST & IST.',
-    category: 'International Visitor',
-  },
-  {
-    id: 'tm-6',
-    familyName: 'Vora Couple',
-    origin: 'Leicester, UK',
-    tripTitle: 'Maldives Overwater Sanctuary & Kerala Backwaters',
-    groupSummary: '2 Guests · 25th Wedding Anniversary',
-    quote:
-      'From arranging our private candlelit jetty dinner in the Maldives to verifying vegetarian fine-dining options at every stop, Cara Tours handled every detail with quiet grace.',
-    outcome: '10-day twin coastal luxury celebration with seamless international connections.',
-    category: 'Luxury Couple',
+    dateLabel: '2026',
+    tripTaken: '',
+    text: 'We had an outstanding experience with Cara Tour from start to finish. Everything was organised perfectly, beginning with a smooth and hassle free airport pick-up\n\nThe hire car was clean, comfortable and reliable, but what really made our trip special was our driver ( Jaydeep). He was absolutely fantastic friendly, professional and incredibly knowledgeable about Bhuj and the surrounding areas. He knew the best routes and took us to all the places we wanted to visit, making our journey enjoyable and stress-free\n\nA special thank you to Niravbhai for his exceptional customer service. When we needed transport to Ahmedabad at very short notice, he arranged everything quickly and efficiently. With the recent monsoon flooding in Ahmedabad, he went the extra mile to ensure our journey was as safe as possible, carefully planning the route and giving us complete peace of mind. His dedication, responsiveness and genuine care for his customers were truly appreciated.\n\nThank you to Niravbhai and the entire Cara Tour team for making our trip so enjoyable. We would highly recommend Cara Tour to anyone looking for reliable, professional and trustworthy travel services in Gujarat. We will definitely be using them again on our next visit to travel around India.',
   },
 ];
 
@@ -380,9 +270,9 @@ export const INTERNATIONAL_EXPERIENCE_PILLARS = [
   },
   {
     index: '04',
-    title: '24/7 WhatsApp Desk Across Time Zones',
+    title: 'Direct WhatsApp Desk in Bhuj',
     detail:
-      'Plan comfortably from London (GMT), New York (EST), Toronto, Melbourne (AEST), Milan, or Nairobi—with one dedicated Bhuj travel advisor answering directly, never a call-center queue.',
+      'Plan comfortably from London (GMT), New York (EST), Toronto, Melbourne (AEST), Milan, or Nairobi—directly with our Bhuj travel team on WhatsApp.',
   },
 ];
 

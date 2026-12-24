@@ -355,7 +355,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
                   />
                 </svg>
                 <span className="truncate text-[11px] font-medium text-[#64748B] sm:text-xs">
-                  Google Verified
+                  Google Reviews
                 </span>
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1">

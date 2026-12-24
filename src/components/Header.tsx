@@ -124,7 +124,7 @@ export function Header({
               className="inline-flex items-center gap-1.5 font-medium text-[#D8B465] transition-colors hover:text-white whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>24/7 WhatsApp Desk</span>
+              <span>WhatsApp Desk</span>
             </a>
           </div>
         </div>

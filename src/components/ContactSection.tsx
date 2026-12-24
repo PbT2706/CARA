@@ -4,8 +4,13 @@ import { BhujOfficeMap } from './BhujOfficeMap';
 import { Reveal } from './Reveal';
 import {
   buildWhatsAppUrl,
+  OFFICE_ADDRESS,
   OFFICE_EMAIL,
+  OFFICE_HOURS,
+  OFFICE_HOURS_CLOSED,
+  OFFICE_PHONE_CONTACT,
   OFFICE_PHONE_DISPLAY,
+  WHATSAPP_NUMBERS,
 } from '../utils/whatsapp';
 
 export function ContactSection() {
@@ -52,7 +57,7 @@ export function ContactSection() {
                   <div>
                     <dt className="text-xs font-semibold text-[#64748B]">Headquarters</dt>
                     <dd className="mt-0.5 text-[#122334]">
-                      Station Road, Bhuj, Kutch, Gujarat 370001, India
+                      {OFFICE_ADDRESS}
                     </dd>
                   </div>
                 </div>
@@ -61,14 +66,15 @@ export function ContactSection() {
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#B85D3B]" aria-hidden="true" />
                   <div>
                     <dt className="text-xs font-semibold text-[#64748B]">
-                      International-Friendly Desk Hours
+                      Office Hours
                     </dt>
                     <dd className="mt-0.5 text-[#122334]">
-                      Mon – Sat: 09:30 AM – 08:30 PM IST
+                      {OFFICE_HOURS}
+                      <span className="block">{OFFICE_HOURS_CLOSED}</span>
                     </dd>
                     <dd className="mt-0.5 text-xs text-[#64748B]">
-                      Aligns with UK (04:00–15:00 GMT), USA East (11 PM–10 AM EST) &amp; Australia
-                      (14:00–01:00 AEST). Active travelers enjoy 24/7 WhatsApp concierge support.
+                      In your time: UK 4:30 AM–12:30 PM (GMT), USA East 11:30 PM–7:30 AM (EST),
+                      Australia East 2:30–10:30 PM (AEST).
                     </dd>
                   </div>
                 </div>
@@ -76,14 +82,37 @@ export function ContactSection() {
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#B85D3B]" aria-hidden="true" />
                   <div>
-                    <dt className="text-xs font-semibold text-[#64748B]">Direct Phone &amp; WhatsApp</dt>
-                    <dd className="mt-0.5 font-medium tabular-nums text-[#122334]">
+                    <dt className="text-xs font-semibold text-[#64748B]">Phone</dt>
+                    <dd className="mt-0.5 text-[#122334]">{OFFICE_PHONE_CONTACT}</dd>
+                    <dd className="font-medium tabular-nums text-[#122334]">
                       <a
                         href={`tel:${OFFICE_PHONE_DISPLAY.replace(/\s+/g, '')}`}
                         className="inline-flex min-h-[36px] items-center hover:text-[#B85D3B]"
                       >
                         {OFFICE_PHONE_DISPLAY}
                       </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B85D3B]" aria-hidden="true" />
+                  <div>
+                    <dt className="text-xs font-semibold text-[#64748B]">
+                      WhatsApp for enquiries
+                    </dt>
+                    <dd className="mt-0.5 grid grid-cols-2 gap-x-5 font-medium tabular-nums text-[#122334]">
+                      {WHATSAPP_NUMBERS.map((number) => (
+                        <a
+                          key={number}
+                          href={buildWhatsAppUrl(undefined, number)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[36px] items-center whitespace-nowrap hover:text-[#B85D3B]"
+                        >
+                          {number}
+                        </a>
+                      ))}
                     </dd>
                   </div>
                 </div>
